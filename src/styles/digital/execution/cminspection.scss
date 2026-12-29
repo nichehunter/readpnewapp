@@ -1,0 +1,436 @@
+.cmi-page {
+  --green: #6aa32f;
+  --ink: #26382d;
+  --muted: #778378;
+  --border: #e3e9e1;
+  color: var(--ink);
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+  button {
+    font: inherit;
+  }
+  .cmi-header,
+  .cmi-title,
+  .cmi-card-top,
+  .cmi-card-footer,
+  .cmi-list-heading,
+  .cmi-pagination,
+  .cmi-progress-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .cmi-title {
+    justify-content: flex-start;
+    min-width: 0;
+    > span {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      background: #edf5e5;
+      color: var(--green);
+      border-radius: 12px;
+      font-size: 23px;
+    }
+  }
+  h1 {
+    font-size: 22px;
+    font-weight: 650;
+    margin: 0 0 4px;
+    letter-spacing: -0.4px;
+  }
+  p {
+    margin: 0;
+  }
+  .cmi-title p,
+  .cmi-list-heading p {
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .cmi-metrics {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .cmi-metric {
+    text-align: left;
+    cursor: pointer;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+    transition:
+      border-color 0.18s,
+      box-shadow 0.18s;
+    min-width: 0;
+    small {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.4;
+    }
+    strong {
+      color: var(--metric-color);
+      font-size: 26px;
+      font-weight: 650;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    &.is-active,
+    &:hover {
+      border-color: var(--metric-color);
+      box-shadow: 0 2px 10px #26382d0b;
+    }
+    &.is-active {
+      background: color-mix(in srgb, var(--metric-color) 5%, white);
+    }
+  }
+  .cmi-metric-icon {
+    color: var(--metric-color);
+    font-size: 17px;
+    background: color-mix(in srgb, var(--metric-color) 10%, white);
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+  }
+  .cmi-list-panel {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    min-width: 0;
+  }
+  .cmi-tabs {
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    padding: 5px;
+    background: #f5f7f4;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    button {
+      border: 1px solid transparent;
+      background: transparent;
+      color: #657267;
+      border-radius: 7px;
+      padding: 9px 11px;
+      white-space: nowrap;
+      cursor: pointer;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      span {
+        background: #e9ede7;
+        border-radius: 5px;
+        padding: 1px 5px;
+        font-size: 10px;
+      }
+      &.is-active {
+        background: #fff;
+        color: #54872a;
+        border-color: #dce7d5;
+        font-weight: 600;
+        box-shadow: 0 1px 4px #26382d0a;
+        span {
+          background: #e9f3e0;
+        }
+      }
+    }
+  }
+  .cmi-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    align-items: center;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    > .ant-input-affix-wrapper {
+      flex: 1 1 230px;
+    }
+    > .ant-select {
+      min-width: 145px;
+      flex: 1 1 145px;
+    }
+    > .ant-picker {
+      flex: 1 1 245px;
+    }
+    .ant-btn {
+      color: var(--green);
+    }
+  }
+  .cmi-list-heading {
+    margin: 17px 0;
+    h2 {
+      font-size: 16px;
+      margin: 0 0 4px;
+      font-weight: 650;
+    }
+  }
+  .cmi-grid-label {
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .cmi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 315px), 1fr));
+    gap: 14px;
+  }
+  .cmi-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--card-accent, #dce7d5);
+    border-radius: 11px;
+    padding: 12px;
+    background: #fff;
+    transition:
+      box-shadow 0.18s,
+      border-color 0.18s;
+    &:hover,
+    &:focus-within {
+      box-shadow: 0 5px 18px #26382d12;
+      border-color: var(--card-accent, #dce7d5);
+    }
+  }
+  .cmi-card-top {
+    align-items: flex-start;
+    gap: 9px;
+  }
+  .cmi-card-icon {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    color: var(--card-accent);
+    background: color-mix(in srgb, var(--card-accent) 10%, white);
+    font-size: 18px;
+  }
+  .cmi-card-ref {
+    flex: 1;
+    min-width: 0;
+    small {
+      font-size: 10px;
+      color: var(--muted);
+    }
+    h3 {
+      font-size: 13px;
+      margin: 3px 0 0;
+      font-weight: 650;
+      overflow-wrap: anywhere;
+    }
+  }
+  .cmi-status {
+    margin: 0;
+    color: var(--card-accent);
+    border-color: color-mix(in srgb, var(--card-accent) 23%, white);
+    background: color-mix(in srgb, var(--card-accent) 8%, white);
+    font-size: 10px;
+    white-space: normal;
+    line-height: 1.6;
+  }
+  .cmi-contract {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 7px 9px;
+    background: #f6f8f5;
+    border-radius: 8px;
+    font-size: 12px;
+    > .anticon {
+      color: var(--green);
+      margin-top: 3px;
+    }
+    > div {
+      min-width: 0;
+    }
+    strong {
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+    p {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 3px;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  }
+  .cmi-dates {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    > div {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    small {
+      color: var(--muted);
+      font-size: 10px;
+    }
+    strong {
+      font-size: 11px;
+      font-weight: 550;
+    }
+  }
+  .cmi-progress-label {
+    font-size: 10px;
+    color: var(--muted);
+    strong {
+      font-weight: 600;
+    }
+  }
+  .cmi-progress {
+    height: 5px;
+    border-radius: 6px;
+    background: #e9eee6;
+    overflow: hidden;
+    margin-top: -5px;
+    span {
+      display: block;
+      height: 100%;
+      background: var(--green);
+      border-radius: inherit;
+    }
+  }
+  .cmi-card-footer {
+    margin-top: auto;
+    padding-top: 7px;
+    border-top: 1px solid var(--border);
+    > span {
+      font-size: 11px;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+  .cmi-open {
+    border: 0;
+    background: transparent;
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    padding: 4px 0;
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 11px;
+    }
+  }
+  button:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 3px;
+  }
+  .cmi-skeleton {
+    min-height: 200px;
+  }
+  .cmi-empty {
+    padding: 50px 12px;
+    text-align: center;
+  }
+  .cmi-pagination {
+    margin-top: 20px;
+    flex-wrap: wrap;
+    > span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+  }
+  @media (max-width: 1350px) {
+    .cmi-metrics {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 650px) {
+    gap: 12px;
+    .cmi-metrics {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .cmi-list-panel {
+      padding: 12px;
+    }
+    .cmi-header {
+      align-items: flex-start;
+    }
+    h1 {
+      font-size: 17px;
+    }
+    .cmi-title > span {
+      display: none;
+    }
+    .cmi-filters > * {
+      max-width: 100%;
+    }
+    .cmi-card {
+      padding: 12px;
+    }
+  }
+}
+
+.cmi-page {
+  .cmi-card {
+    min-width: 0;
+    .cmi-card-top {
+      min-width: 0;
+      .cmi-card-icon {
+        flex-shrink: 0;
+      }
+      .cmi-card-ref {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        h3 {
+          display: block;
+          width: 100%;
+          overflow: hidden;
+          white-space: nowrap;
+          text-overflow: ellipsis;
+        }
+      }
+      .cmi-status {
+        flex-shrink: 0;
+        margin-inline-end: 0;
+      }
+    }
+    .cmi-contract {
+      min-width: 0;
+      > .anticon {
+        flex-shrink: 0;
+      }
+      > div {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        strong,
+        p {
+          display: block;
+          text-transform: uppercase;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,652 @@
+$green-deep: #064e3b;
+$green-dark: #176b3a;
+$green: #78b83d;
+$gold: #f5c928;
+$text: #10212c;
+$muted: #64748b;
+
+/* ==========================================
+   OTP PAGE
+========================================== */
+
+.rea-otp-page {
+  .rea-login__right {
+    padding-top: 36px;
+    padding-bottom: 36px;
+  }
+}
+
+/* ==========================================
+   OTP CARD
+========================================== */
+
+.rea-otp-card {
+  max-width: 550px;
+  padding: 42px 46px;
+
+  /* Security icon */
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 72px;
+    height: 72px;
+
+    margin: 0 auto 22px;
+
+    border-radius: 22px;
+
+    background: linear-gradient(135deg, #edf8e8, #dff0d7);
+
+    border: 1px solid #d6e9ce;
+  }
+
+  &__icon-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 52px;
+    height: 52px;
+
+    border-radius: 16px;
+    background: #ffffff;
+
+    color: $green-dark;
+
+    box-shadow: 0 4px 12px rgba(23, 107, 58, 0.08);
+  }
+
+  /* Heading */
+
+  &__heading {
+    text-align: center;
+    margin-bottom: 32px;
+
+    h1 {
+      margin: 12px 0 12px;
+
+      color: $text;
+      font-size: clamp(28px, 2.5vw, 36px);
+      font-weight: 800;
+      letter-spacing: -1.2px;
+      line-height: 1.2;
+    }
+
+    p {
+      max-width: 410px;
+      margin: 0 auto;
+
+      color: $muted;
+      font-size: 13px;
+      line-height: 1.85;
+    }
+  }
+
+  &__eyebrow {
+    color: $green-dark;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+  }
+
+  .rea-auth-footer {
+    margin-top: 22px;
+  }
+}
+
+/* ==========================================
+   OTP FORM
+========================================== */
+
+.rea-otp-form {
+  /* Label row */
+
+  &__label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    margin-bottom: 13px;
+
+    label {
+      color: $text;
+      font-size: 13px;
+      font-weight: 700;
+    }
+  }
+
+  &__length {
+    padding: 5px 9px;
+
+    border-radius: 6px;
+    background: #f1f6ef;
+
+    color: $green-dark;
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  /* Six character boxes */
+
+  &__inputs {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+
+    width: 100%;
+  }
+
+  &__input {
+    width: 100%;
+    min-width: 0;
+    height: 65px;
+
+    padding: 0;
+
+    border: 1.5px solid #d6e0db;
+    border-radius: 12px;
+
+    outline: none;
+
+    background: #f9fbfa;
+    color: $green-deep;
+
+    text-align: center;
+    text-transform: uppercase;
+
+    font-family: inherit;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 0;
+
+    caret-color: $green-dark;
+
+    transition:
+      border-color 0.2s ease,
+      background 0.2s ease,
+      box-shadow 0.2s ease,
+      transform 0.2s ease;
+
+    &::placeholder {
+      color: #c5d1c8;
+    }
+
+    &:hover {
+      border-color: $green;
+      background: #ffffff;
+    }
+
+    &:focus {
+      border-color: $green-dark;
+      background: #ffffff;
+
+      box-shadow: 0 0 0 4px rgba(23, 107, 58, 0.1);
+
+      transform: translateY(-2px);
+    }
+
+    &.is-filled {
+      border-color: #a3c99a;
+      background: #f2f9ee;
+      color: $green-deep;
+    }
+
+    &.is-filled:focus {
+      border-color: $green-dark;
+      background: #ffffff;
+    }
+  }
+
+  /* Code instructions */
+
+  &__hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    margin-top: 16px;
+
+    color: #738579;
+    font-size: 11px;
+    text-align: center;
+
+    .anticon {
+      color: $green-dark;
+      font-size: 14px;
+    }
+  }
+
+  /* Verify button */
+
+  &__submit.ant-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    width: 100%;
+    height: 56px;
+
+    margin-top: 30px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: linear-gradient(105deg, #07583b 0%, #238a42 55%, #78b83d 100%);
+
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 750;
+
+    box-shadow: 0 10px 22px rgba(23, 107, 58, 0.17);
+
+    transition: all 0.25s ease;
+
+    &:not(:disabled):hover {
+      background: linear-gradient(105deg, #064e3b, #176b3a 55%, #5fa632);
+
+      color: #ffffff;
+
+      box-shadow: 0 13px 25px rgba(23, 107, 58, 0.23);
+
+      transform: translateY(-1px);
+    }
+
+    &:disabled {
+      background: #dce7dc;
+      color: #91a392;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+  }
+
+  /* Resend section */
+
+  &__resend {
+    margin-top: 25px;
+    text-align: center;
+
+    p {
+      margin: 0 0 9px;
+
+      color: $muted;
+      font-size: 12px;
+    }
+  }
+
+  &__resend-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 7px 12px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: transparent;
+    color: $green-dark;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 750;
+
+    cursor: pointer;
+
+    transition:
+      background 0.2s ease,
+      color 0.2s ease;
+
+    &:hover {
+      background: #edf7e8;
+      color: $green-deep;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $green-dark;
+      outline-offset: 3px;
+    }
+
+    .anticon {
+      font-size: 14px;
+    }
+  }
+
+  /* Divider */
+
+  &__divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    margin: 26px 0 20px;
+
+    color: #8b9a92;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+
+    &::before,
+    &::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #e3ebe5;
+    }
+  }
+
+  /* Security information */
+
+  &__security {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 16px;
+
+    border: 1px solid #d9ead7;
+    border-radius: 12px;
+
+    background: #f4f9f2;
+
+    > div:last-child {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    strong {
+      color: $green-deep;
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    span {
+      color: #607569;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+  }
+
+  &__security-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+
+    border-radius: 12px;
+
+    background: #e1f0dd;
+    color: $green-dark;
+    font-size: 21px;
+  }
+
+  /* Back to login */
+
+  &__back {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    width: fit-content;
+    margin: 24px auto 0;
+
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 650;
+
+    text-decoration: none;
+
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: $green-dark;
+    }
+
+    .anticon {
+      font-size: 12px;
+    }
+  }
+
+  /* ==========================================
+   OTP EXPIRATION TIMER
+========================================== */
+
+  &__timer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-top: 20px;
+    margin-bottom: 4px;
+  }
+
+  &__timer-content {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+
+    padding: 11px 16px;
+
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+
+    background: #fff5f5;
+    color: #b91c1c;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    .anticon {
+      color: #dc2626;
+      font-size: 16px;
+    }
+  }
+
+  &__timer-value {
+    color: #dc2626;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ==========================================
+   RESPONSIVE - SMALL LAPTOP
+========================================== */
+
+@media (max-width: 1200px) {
+  .rea-otp-card {
+    padding: 34px 30px;
+  }
+
+  .rea-otp-form {
+    &__inputs {
+      gap: 8px;
+    }
+
+    &__input {
+      height: 60px;
+      font-size: 23px;
+    }
+  }
+}
+
+/* ==========================================
+   RESPONSIVE - TABLET
+========================================== */
+
+@media (max-width: 900px) {
+  .rea-otp-page {
+    .rea-login__right {
+      padding: 32px 20px;
+    }
+  }
+
+  .rea-otp-card {
+    width: 100%;
+    max-width: 550px;
+  }
+}
+
+/* ==========================================
+   RESPONSIVE - MOBILE
+========================================== */
+
+@media (max-width: 480px) {
+  .rea-otp-page {
+    .rea-login__right {
+      padding: 24px 14px;
+    }
+  }
+
+  .rea-otp-card {
+    padding: 28px 20px;
+    border-radius: 18px;
+
+    &__icon {
+      width: 62px;
+      height: 62px;
+      margin-bottom: 18px;
+      border-radius: 18px;
+    }
+
+    &__icon-inner {
+      width: 46px;
+      height: 46px;
+    }
+
+    &__heading {
+      margin-bottom: 26px;
+
+      h1 {
+        font-size: 27px;
+      }
+
+      p {
+        font-size: 12px;
+      }
+    }
+  }
+
+  .rea-otp-form {
+    &__inputs {
+      gap: 6px;
+    }
+
+    &__input {
+      height: 53px;
+      border-radius: 9px;
+      font-size: 20px;
+    }
+
+    &__hint {
+      font-size: 10px;
+      line-height: 1.5;
+    }
+
+    &__submit.ant-btn {
+      height: 52px;
+      margin-top: 25px;
+    }
+
+    &__security {
+      padding: 13px;
+    }
+  }
+}
+
+/* ==========================================
+   VERY SMALL MOBILE DEVICES
+========================================== */
+
+@media (max-width: 360px) {
+  .rea-otp-card {
+    padding: 24px 14px;
+  }
+
+  .rea-otp-form {
+    &__inputs {
+      gap: 5px;
+    }
+
+    &__input {
+      height: 46px;
+      font-size: 18px;
+    }
+  }
+}
+
+/* ==========================================
+   SHORT DESKTOP SCREENS
+========================================== */
+
+@media (min-width: 901px) and (max-height: 800px) {
+  .rea-otp-card {
+    padding-top: 26px;
+    padding-bottom: 26px;
+
+    &__icon {
+      width: 60px;
+      height: 60px;
+      margin-bottom: 14px;
+    }
+
+    &__heading {
+      margin-bottom: 22px;
+    }
+  }
+
+  .rea-otp-form {
+    &__input {
+      height: 55px;
+    }
+
+    &__submit.ant-btn {
+      margin-top: 22px;
+    }
+
+    &__resend {
+      margin-top: 17px;
+    }
+
+    &__divider {
+      margin: 18px 0 14px;
+    }
+
+    &__back {
+      margin-top: 17px;
+    }
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .rea-otp-form__input,
+  .rea-otp-form__submit.ant-btn,
+  .rea-otp-form__resend-btn,
+  .rea-otp-form__back {
+    transition: none;
+  }
+
+  .rea-otp-form__input:focus,
+  .rea-otp-form__submit.ant-btn:hover {
+    transform: none;
+  }
+}

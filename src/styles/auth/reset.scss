@@ -1,0 +1,514 @@
+$green-deep: #064e3b;
+$green-dark: #176b3a;
+$green: #78b83d;
+$gold: #f5c928;
+$text: #10212c;
+$muted: #64748b;
+
+/* ==========================================
+   RESET PASSWORD PAGE
+========================================== */
+
+.rea-reset-page {
+  .rea-login__right {
+    padding: 30px 28px;
+  }
+}
+
+/* ==========================================
+   RESET PASSWORD CARD
+========================================== */
+
+.rea-reset-card {
+  width: 100%;
+  max-width: 520px;
+  padding: 42px 44px;
+
+  &__header {
+    text-align: center;
+    margin-bottom: 32px;
+
+    h1 {
+      margin: 12px 0 12px;
+
+      color: $text;
+      font-size: clamp(28px, 2.5vw, 36px);
+      font-weight: 800;
+      letter-spacing: -1.2px;
+      line-height: 1.2;
+    }
+
+    p {
+      max-width: 410px;
+      margin: 0 auto;
+
+      color: $muted;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+  }
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 72px;
+    height: 72px;
+
+    margin: 0 auto 20px;
+
+    border: 1px solid #d6e9ce;
+    border-radius: 22px;
+
+    background: linear-gradient(135deg, #edf8e8, #dff0d7);
+  }
+
+  &__icon-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 52px;
+    height: 52px;
+
+    border-radius: 16px;
+
+    background: #ffffff;
+    color: $green-dark;
+
+    box-shadow: 0 4px 12px rgba(23, 107, 58, 0.08);
+  }
+
+  &__eyebrow {
+    color: $green-dark;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+  }
+
+  .rea-auth-footer {
+    margin-top: 24px;
+  }
+}
+
+/* ==========================================
+   RESET PASSWORD FORM
+========================================== */
+
+.rea-reset-form {
+  &__field {
+    margin-bottom: 26px;
+
+    > label {
+      display: block;
+      margin-bottom: 10px;
+
+      color: $text;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .ant-input-affix-wrapper {
+      min-height: 56px;
+      padding: 0 17px;
+
+      border: 1px solid #d5dee2;
+      border-radius: 12px;
+
+      background: #fbfcfd;
+      box-shadow: none;
+
+      transition: all 0.2s ease;
+
+      &:hover {
+        border-color: $green;
+      }
+
+      &:focus-within {
+        border-color: $green-dark;
+        background: #ffffff;
+
+        box-shadow: 0 0 0 4px rgba(23, 107, 58, 0.08);
+      }
+
+      .ant-input-prefix {
+        margin-right: 12px;
+        color: #667b86;
+        font-size: 18px;
+      }
+
+      .ant-input {
+        color: $text;
+        font-size: 14px;
+        background: transparent;
+
+        &::placeholder {
+          color: #8797a5;
+        }
+      }
+    }
+
+    .ant-input-affix-wrapper-status-error {
+      border-color: #dc2626;
+
+      &:focus-within {
+        border-color: #dc2626;
+
+        box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.08);
+      }
+    }
+  }
+
+  &__error {
+    display: block;
+    margin-top: 7px;
+
+    color: #dc2626;
+    font-size: 11px;
+  }
+
+  &__field-hint {
+    margin-top: 9px;
+
+    color: #8797a5;
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  /* Submit button */
+
+  &__submit.ant-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    width: 100%;
+    min-height: 56px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: linear-gradient(105deg, #07583b 0%, #238a42 55%, #78b83d 100%);
+
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 750;
+
+    box-shadow: 0 10px 22px rgba(23, 107, 58, 0.17);
+
+    transition: all 0.25s ease;
+
+    &:not(:disabled):hover {
+      background: linear-gradient(105deg, #064e3b, #176b3a 55%, #5fa632);
+
+      color: #ffffff;
+
+      box-shadow: 0 13px 25px rgba(23, 107, 58, 0.23);
+
+      transform: translateY(-1px);
+    }
+
+    &:disabled {
+      background: #dce7dc;
+      color: #91a392;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+  }
+
+  /* Divider */
+
+  &__divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin: 30px 0 22px;
+
+    color: #8b9a92;
+    font-size: 10px;
+    font-weight: 650;
+    letter-spacing: 0.9px;
+
+    &::before,
+    &::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #e3ebe5;
+    }
+  }
+
+  /* Security information */
+
+  &__security {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 16px;
+
+    border: 1px solid #d9ead7;
+    border-radius: 12px;
+
+    background: #f4f9f2;
+
+    > div:last-child {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    strong {
+      color: $green-deep;
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    span {
+      color: #607569;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+  }
+
+  &__security-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+
+    border-radius: 12px;
+
+    background: #e1f0dd;
+    color: $green-dark;
+    font-size: 21px;
+  }
+
+  /* Back to login */
+
+  &__back {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    width: fit-content;
+    margin: 26px auto 0;
+
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 650;
+
+    text-decoration: none;
+
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: $green-dark;
+    }
+
+    .anticon {
+      font-size: 12px;
+    }
+  }
+
+  /* UI-only submission state */
+
+  &__success {
+    text-align: center;
+
+    h2 {
+      margin: 12px 0 10px;
+      color: $text;
+      font-size: 22px;
+      font-weight: 750;
+    }
+
+    p {
+      color: $muted;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .rea-reset-form__submit {
+      margin-top: 22px;
+    }
+  }
+
+  &__success-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 55px;
+    height: 55px;
+    margin: 0 auto;
+
+    border-radius: 50%;
+
+    background: #e8f6e6;
+    color: #16a34a;
+    font-size: 28px;
+  }
+
+  &__email-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    margin-top: 18px;
+    padding: 12px;
+
+    border: 1px solid #d9ead7;
+    border-radius: 10px;
+
+    background: #f4f9f2;
+    color: $green-deep;
+
+    font-size: 12px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* ==========================================
+   LAPTOP
+========================================== */
+
+@media (max-width: 1200px) {
+  .rea-reset-card {
+    padding: 34px 30px;
+  }
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 900px) {
+  .rea-reset-page {
+    .rea-login__right {
+      padding: 32px 20px;
+    }
+  }
+
+  .rea-reset-card {
+    max-width: 520px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 480px) {
+  .rea-reset-page {
+    .rea-login__right {
+      padding: 24px 14px;
+    }
+  }
+
+  .rea-reset-card {
+    padding: 28px 20px;
+    border-radius: 18px;
+
+    &__header {
+      margin-bottom: 25px;
+
+      h1 {
+        font-size: 27px;
+      }
+
+      p {
+        font-size: 12px;
+      }
+    }
+
+    &__icon {
+      width: 60px;
+      height: 60px;
+      margin-bottom: 16px;
+      border-radius: 18px;
+    }
+
+    &__icon-inner {
+      width: 45px;
+      height: 45px;
+    }
+  }
+
+  .rea-reset-form {
+    &__field {
+      margin-bottom: 22px;
+
+      .ant-input-affix-wrapper {
+        min-height: 52px;
+      }
+    }
+
+    &__submit.ant-btn {
+      min-height: 52px;
+    }
+
+    &__security {
+      padding: 13px;
+    }
+  }
+}
+
+/* ==========================================
+   SHORT DESKTOP SCREENS
+========================================== */
+
+@media (min-width: 901px) and (max-height: 760px) {
+  .rea-reset-card {
+    padding-top: 24px;
+    padding-bottom: 24px;
+
+    &__header {
+      margin-bottom: 22px;
+    }
+
+    &__icon {
+      width: 56px;
+      height: 56px;
+      margin-bottom: 12px;
+    }
+  }
+
+  .rea-reset-form {
+    &__field {
+      margin-bottom: 18px;
+    }
+
+    &__divider {
+      margin: 20px 0 16px;
+    }
+
+    &__back {
+      margin-top: 18px;
+    }
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .rea-reset-form__submit.ant-btn,
+  .rea-reset-form__back {
+    transition: none;
+  }
+
+  .rea-reset-form__submit.ant-btn:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,905 @@
+.project-closure {
+  --closure-primary: #7bb73d;
+  --closure-primary-dark: #6aa32f;
+  --closure-primary-light: #f3f8ec;
+
+  --closure-text: #25313d;
+  --closure-muted: #87919e;
+  --closure-border: #e8ebef;
+  --closure-background: #f8f9fb;
+
+  --closure-success: #65a30d;
+  --closure-warning: #d97706;
+  --closure-danger: #dc2626;
+
+  width: 100%;
+  min-width: 0;
+  color: var(--closure-text);
+  font-size: 13px;
+
+  // ======================================================
+  // Page Header
+  // ======================================================
+
+  .closure-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+
+  .closure-page-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+
+    h2 {
+      margin: 0 0 4px;
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--closure-text);
+    }
+
+    p {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--closure-muted);
+    }
+  }
+
+  .closure-heading-icon {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    background: var(--closure-primary-light);
+    color: var(--closure-primary-dark);
+    font-size: 22px;
+  }
+
+  // ======================================================
+  // General Cards
+  // ======================================================
+
+  .closure-main-card {
+    margin-bottom: 14px;
+    border: 1px solid var(--closure-border);
+    border-radius: 9px;
+    box-shadow: none;
+
+    > .ant-card-body {
+      padding: 18px;
+    }
+  }
+
+  .closure-muted-text {
+    color: var(--closure-muted);
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  .closure-status-tag {
+    margin-inline-end: 0;
+    font-size: 11px;
+    font-weight: 500;
+    border-radius: 4px;
+  }
+
+  // ======================================================
+  // Empty State
+  // ======================================================
+
+  .closure-empty-state {
+    min-height: 370px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 36px 20px;
+    text-align: center;
+
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--closure-text);
+    }
+
+    > p {
+      max-width: 500px;
+      margin: 0 0 18px;
+      color: var(--closure-muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    > .ant-btn {
+      min-height: 36px;
+      padding-inline: 20px;
+      font-weight: 500;
+    }
+  }
+
+  .closure-empty-icon {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e6efda;
+    border-radius: 50%;
+    background: var(--closure-primary-light);
+    color: var(--closure-primary);
+    font-size: 34px;
+  }
+
+  .closure-empty-project {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 24px;
+
+    span {
+      color: var(--closure-muted);
+      font-size: 11px;
+      letter-spacing: 0.3px;
+    }
+
+    strong {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--closure-text);
+      text-transform: capitalize;
+    }
+  }
+
+  .closure-empty-note {
+    margin-top: 14px;
+    color: var(--closure-muted);
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  .closure-empty-alert {
+    max-width: 520px;
+    text-align: left;
+  }
+
+  // ======================================================
+  // Closure Reference
+  // ======================================================
+
+  .closure-reference-card {
+    > .ant-card-body {
+      padding: 16px 18px;
+    }
+  }
+
+  .closure-reference-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    h3 {
+      margin: 4px 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--closure-text);
+      overflow-wrap: anywhere;
+    }
+
+    > .ant-tag {
+      padding: 3px 10px;
+      font-size: 12px;
+    }
+  }
+
+  .closure-workflow-alert {
+    margin-top: 14px;
+  }
+
+  // ======================================================
+  // Summary Statistics
+  // ======================================================
+
+  .closure-statistics {
+    margin-bottom: 14px;
+  }
+
+  .closure-summary-card {
+    height: 100%;
+    min-height: 120px;
+    padding: 15px 16px;
+    border: 1px solid var(--closure-border);
+    border-radius: 9px;
+    background: #ffffff;
+    transition: border-color 0.2s ease;
+
+    &:hover {
+      border-color: #cddfbb;
+    }
+
+    &.total {
+      .closure-summary-icon {
+        background: #eef4ff;
+        color: #3b82f6;
+      }
+    }
+
+    &.passed {
+      .closure-summary-value {
+        color: var(--closure-success);
+      }
+
+      .closure-summary-icon {
+        background: #f0f8e7;
+        color: var(--closure-success);
+      }
+    }
+
+    &.failed {
+      .closure-summary-value {
+        color: var(--closure-danger);
+      }
+
+      .closure-summary-icon {
+        background: #fef2f2;
+        color: var(--closure-danger);
+      }
+    }
+
+    &.pending {
+      .closure-summary-value {
+        color: var(--closure-warning);
+      }
+
+      .closure-summary-icon {
+        background: #fff7ed;
+        color: var(--closure-warning);
+      }
+    }
+  }
+
+  .closure-summary-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .closure-summary-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #697586;
+  }
+
+  .closure-summary-icon {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+    font-size: 17px;
+  }
+
+  .closure-summary-value {
+    margin-top: 7px;
+    color: var(--closure-text);
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .closure-summary-description {
+    margin-top: 7px;
+    color: var(--closure-muted);
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  // ======================================================
+  // Clearance Progress
+  // ======================================================
+
+  .closure-progress-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 12px;
+
+    h3 {
+      margin: 0 0 5px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--closure-text);
+    }
+
+    p {
+      margin: 0;
+      color: var(--closure-muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+  }
+
+  .closure-progress-percentage {
+    color: var(--closure-primary-dark);
+    font-size: 23px;
+    font-weight: 600;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .closure-progress-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 9px;
+    font-size: 11px;
+    color: var(--closure-muted);
+
+    strong {
+      color: var(--closure-text);
+      font-weight: 500;
+    }
+  }
+
+  .closure-progress-alert {
+    margin-top: 15px;
+
+    .ant-alert-message {
+      font-size: 12px;
+    }
+
+    .ant-alert-description {
+      font-size: 11px;
+    }
+  }
+
+  // ======================================================
+  // Closure Tabs
+  // ======================================================
+
+  .closure-content-card {
+    > .ant-card-body {
+      padding: 0;
+    }
+
+    .ant-tabs-nav {
+      margin: 0;
+      padding-inline: 18px;
+    }
+
+    .ant-tabs-tab {
+      padding-block: 14px;
+      font-size: 13px;
+    }
+
+    .ant-tabs-tab + .ant-tabs-tab {
+      margin-left: 24px;
+    }
+
+    .ant-tabs-tab-active {
+      .ant-tabs-tab-btn {
+        color: var(--closure-primary-dark);
+      }
+    }
+
+    .ant-tabs-ink-bar {
+      background: var(--closure-primary);
+    }
+
+    .ant-tabs-tab-btn {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+  }
+
+  .closure-tab-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 19px;
+    margin-left: 6px;
+    padding-inline: 5px;
+    border-radius: 5px;
+    background: #f0f2f5;
+    color: #697586;
+    font-size: 10px;
+    font-weight: 500;
+  }
+
+  .closure-tab-content {
+    min-width: 0;
+    padding: 20px 18px;
+  }
+
+  .closure-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+
+    h3 {
+      margin: 0 0 5px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--closure-text);
+    }
+
+    p {
+      margin: 0;
+      color: var(--closure-muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+  }
+
+  .closure-record-count {
+    flex-shrink: 0;
+    color: var(--closure-muted);
+    font-size: 11px;
+  }
+
+  // ======================================================
+  // Assessment Filters
+  // ======================================================
+
+  .closure-filter-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 15px;
+
+    .closure-search {
+      width: 240px;
+      max-width: 100%;
+    }
+
+    .closure-filter-select {
+      min-width: 145px;
+    }
+  }
+
+  // ======================================================
+  // Tables
+  // ======================================================
+
+  .ant-table-wrapper {
+    .ant-table {
+      font-size: 12px;
+    }
+
+    .ant-table-thead > tr > th {
+      padding: 10px 12px;
+      background: #f7f8fa;
+      color: #586575;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      border-bottom: 1px solid var(--closure-border);
+
+      &::before {
+        display: none;
+      }
+    }
+
+    .ant-table-tbody > tr > td {
+      padding: 10px 12px;
+      vertical-align: middle;
+      border-bottom: 1px solid #f0f1f3;
+    }
+
+    .ant-table-tbody > tr:hover > td {
+      background: #fafcf8;
+    }
+
+    .ant-tag {
+      margin-inline-end: 0;
+      font-size: 10px;
+      line-height: 19px;
+    }
+
+    .ant-pagination {
+      margin-bottom: 0;
+      font-size: 12px;
+    }
+  }
+
+  .closure-requirement {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .closure-requirement-name {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.6;
+    color: var(--closure-text);
+  }
+
+  .closure-requirement-description {
+    font-size: 11px;
+    line-height: 1.6;
+    color: var(--closure-muted);
+  }
+
+  // ======================================================
+  // Overview and Categories
+  // ======================================================
+
+  .ant-descriptions {
+    .ant-descriptions-item-label {
+      background: #f8f9fb;
+      color: #697586;
+      font-size: 12px;
+    }
+
+    .ant-descriptions-item-content {
+      color: var(--closure-text);
+      font-size: 12px;
+    }
+  }
+
+  .closure-category-section {
+    margin-top: 24px;
+
+    > h3 {
+      margin: 0 0 14px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+  }
+
+  .closure-category-card {
+    height: 100%;
+    padding: 14px;
+    border: 1px solid var(--closure-border);
+    border-radius: 7px;
+    background: #ffffff;
+  }
+
+  .closure-category-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 500;
+
+    > span:last-child {
+      color: var(--closure-muted);
+      font-size: 11px;
+    }
+  }
+
+  .closure-category-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 7px;
+    font-size: 10px;
+
+    .passed-text {
+      color: var(--closure-success);
+    }
+
+    .pending-text {
+      color: var(--closure-warning);
+    }
+
+    .failed-text {
+      color: var(--closure-danger);
+    }
+  }
+
+  // ======================================================
+  // Closure Report Form
+  // ======================================================
+
+  .ant-form {
+    .ant-form-item {
+      margin-bottom: 18px;
+    }
+
+    .ant-form-item-label > label {
+      color: #465364;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .ant-form-item-extra {
+      margin-top: 4px;
+      color: var(--closure-muted);
+      font-size: 11px;
+    }
+
+    textarea.ant-input {
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.8;
+      resize: vertical;
+    }
+  }
+
+  .closure-form-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 16px;
+    border-top: 1px solid var(--closure-border);
+  }
+
+  // ======================================================
+  // Documents
+  // ======================================================
+
+  .closure-document-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .closure-document-icon {
+    width: 34px;
+    height: 38px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    background: #fef2f2;
+    color: #dc2626;
+    font-size: 18px;
+  }
+
+  .closure-document-title {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--closure-text);
+  }
+
+  // ======================================================
+  // Buttons
+  // ======================================================
+
+  .ant-btn {
+    font-size: 12px;
+    border-radius: 6px;
+  }
+
+  .ant-btn-primary {
+    background: var(--closure-primary);
+    border-color: var(--closure-primary);
+    box-shadow: none;
+
+    &:not(:disabled):hover {
+      background: var(--closure-primary-dark);
+      border-color: var(--closure-primary-dark);
+    }
+
+    &:disabled {
+      background: #f0f0f0;
+      border-color: #d9d9d9;
+    }
+  }
+
+  // ======================================================
+  // Responsive
+  // ======================================================
+
+  @media (max-width: 991px) {
+    .closure-page-heading {
+      h2 {
+        font-size: 17px;
+      }
+    }
+
+    .closure-summary-card {
+      min-height: 110px;
+      padding: 12px;
+    }
+
+    .closure-summary-value {
+      font-size: 25px;
+    }
+
+    .closure-filter-bar {
+      .closure-search {
+        width: 100%;
+      }
+
+      .closure-filter-select {
+        flex: 1;
+        min-width: 135px;
+      }
+    }
+  }
+
+  @media (max-width: 575px) {
+    .closure-page-header {
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .closure-heading-icon {
+      width: 36px;
+      height: 36px;
+      font-size: 18px;
+    }
+
+    .closure-page-heading {
+      gap: 9px;
+
+      h2 {
+        font-size: 16px;
+      }
+
+      p {
+        font-size: 11px;
+      }
+    }
+
+    .closure-main-card {
+      > .ant-card-body {
+        padding: 13px;
+      }
+    }
+
+    .closure-content-card {
+      > .ant-card-body {
+        padding: 0;
+      }
+    }
+
+    .closure-tab-content {
+      padding: 15px 12px;
+    }
+
+    .closure-section-header {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .closure-summary-card {
+      min-height: 115px;
+      padding: 11px;
+    }
+
+    .closure-summary-label {
+      font-size: 11px;
+    }
+
+    .closure-summary-description {
+      font-size: 10px;
+    }
+
+    .closure-summary-icon {
+      width: 27px;
+      height: 27px;
+      font-size: 14px;
+    }
+
+    .closure-summary-value {
+      font-size: 24px;
+    }
+
+    .closure-progress-heading {
+      align-items: flex-start;
+    }
+
+    .closure-progress-percentage {
+      font-size: 19px;
+    }
+
+    .closure-empty-state {
+      min-height: 340px;
+      padding: 24px 8px;
+
+      h3 {
+        font-size: 16px;
+      }
+
+      > p {
+        font-size: 12px;
+      }
+    }
+
+    .closure-filter-bar {
+      .closure-filter-select {
+        width: 100%;
+        flex: auto;
+      }
+    }
+  }
+}
+
+// ========================================================
+// Modal Styles
+// Ant Design renders modals outside the component container.
+// ========================================================
+
+.closure-assessment-modal-info {
+  padding: 14px;
+  margin: 16px 0;
+  border: 1px solid #e8ebef;
+  border-radius: 7px;
+  background: #f8f9fb;
+
+  h4 {
+    margin: 0 0 6px;
+    color: #25313d;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0 0 10px;
+    color: #87919e;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .ant-tag {
+    font-size: 11px;
+  }
+}
+
+.closure-modal-alert {
+  margin-bottom: 16px;
+
+  .ant-alert-message {
+    font-size: 12px;
+  }
+}
+
+.closure-document-preview {
+  width: 100%;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 15px;
+  border: 1px solid #e8ebef;
+  border-radius: 7px;
+  background: #f8f9fb;
+  overflow: hidden;
+
+  iframe {
+    width: 100%;
+    height: 65vh;
+    min-height: 400px;
+    border: 0;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+    max-height: 65vh;
+    object-fit: contain;
+  }
+}

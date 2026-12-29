@@ -1,0 +1,201 @@
+.inspection-request-add-modal {
+  --ira-green: #6aa32f;
+  --ira-border: #e5e7eb;
+  --ira-muted: #64748b;
+  max-width: calc(100vw - 32px);
+  .ant-modal-content {
+    padding: 0;
+    overflow: hidden;
+    border-radius: 14px;
+  }
+  .ant-modal-header {
+    margin: 0;
+    padding: 22px 26px;
+    border-bottom: 1px solid var(--ira-border);
+  }
+  .ant-modal-body {
+    padding: 0;
+  }
+  .ira-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-right: 30px;
+    h2 {
+      margin: 0 0 4px;
+      font-size: 20px;
+      font-weight: 650;
+    }
+    p {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--ira-muted);
+    }
+  }
+  .ira-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 46px;
+    height: 46px;
+    border-radius: 10px;
+    background: #edf5e5;
+    color: var(--ira-green);
+    font-size: 24px;
+  }
+  .ant-steps {
+    padding: 20px 26px;
+    border-bottom: 1px solid var(--ira-border);
+  }
+  .ant-steps-item-description {
+    font-size: 12px;
+  }
+  .ira-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 22px 26px;
+    max-height: min(60vh, 680px);
+    overflow: auto;
+  }
+  .ira-filters {
+    display: grid;
+    grid-template-columns: minmax(180px, 2fr) minmax(150px, 1fr) minmax(
+        120px,
+        1fr
+      ) minmax(140px, 1fr) auto;
+    gap: 10px;
+    align-items: center;
+    .ant-select,
+    .ant-picker {
+      width: 100%;
+    }
+  }
+  .ira-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    .ant-space {
+      color: var(--ira-green);
+    }
+  }
+  .ant-table-wrapper {
+    border: 1px solid var(--ira-border);
+    border-radius: 9px;
+  }
+  .ant-table {
+    font-size: 12px;
+  }
+  .ant-table-thead > tr > th {
+    font-size: 12px;
+    font-weight: 600;
+    background: #f8fafc;
+  }
+  .ant-table-tbody > tr.ant-table-row-selected > td {
+    background: #f3f8ed;
+  }
+  .ant-pagination {
+    padding: 0 12px;
+  }
+  .ira-work {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    strong {
+      font-size: 12px;
+      font-weight: 600;
+    }
+    small {
+      color: var(--ira-muted);
+      font-size: 11px;
+      overflow-wrap: anywhere;
+    }
+  }
+  .ira-fields {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 20px;
+    padding: 18px;
+    border: 1px solid var(--ira-border);
+    border-radius: 10px;
+    background: #fafbfc;
+    > div {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    label {
+      font-size: 13px;
+      font-weight: 600;
+    }
+    small {
+      font-size: 11px;
+      color: var(--ira-muted);
+      font-weight: 400;
+    }
+    .ant-picker {
+      width: 100%;
+    }
+  }
+  .ira-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 26px;
+    border-top: 1px solid var(--ira-border);
+    > div:first-child {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    strong {
+      color: var(--ira-green);
+      font-size: 18px;
+    }
+    small {
+      color: var(--ira-muted);
+      font-size: 11px;
+    }
+    .ant-space {
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+  }
+  .ant-alert-description {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 850px) {
+    .ira-filters {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .ira-fields {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 520px) {
+    .ant-modal-header,
+    .ant-steps,
+    .ira-body,
+    .ira-footer {
+      padding: 14px;
+    }
+    .ira-filters {
+      grid-template-columns: 1fr;
+    }
+    .ira-footer {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .ira-footer .ant-space {
+      justify-content: flex-start;
+    }
+    .ira-heading h2 {
+      font-size: 17px;
+    }
+  }
+}

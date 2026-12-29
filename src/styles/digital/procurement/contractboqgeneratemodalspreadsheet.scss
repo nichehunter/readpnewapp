@@ -1,0 +1,191 @@
+.boq-workbook {
+  &__toolbar,
+  &__sheet-head,
+  &__footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    flex-wrap: wrap;
+  }
+  &__tabs {
+    display: flex;
+    gap: 3px;
+    overflow-x: auto;
+    border-bottom: 1px solid #d6dce4;
+    margin-top: 8px;
+  }
+  &__tab {
+    white-space: nowrap;
+    border: 1px solid #d6dce4;
+    border-bottom: 0;
+    background: #f5f7f9;
+    padding: 9px 15px;
+    cursor: pointer;
+    color: #485566;
+    border-radius: 5px 5px 0 0;
+  }
+  &__tab.is-active {
+    background: #fff;
+    color: #387a25;
+    font-weight: 600;
+    border-top: 2px solid #7bb73d;
+  }
+  &__tab span {
+    color: #89919d;
+  }
+  &__scroll {
+    overflow: auto;
+    max-height: min(55vh, 560px);
+    border: 1px solid #d6dce4;
+  }
+  &__grid {
+    display: grid;
+    grid-template-columns:
+      100px minmax(330px, 2.5fr)
+      85px 120px 150px 165px 165px 265px;
+    min-width: 1380px;
+  }
+  &__row {
+    display: contents;
+  }
+  &__head {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding: 10px 8px;
+    background: #edf1f4;
+    font-size: 12px;
+    font-weight: 700;
+    border-right: 1px solid #d6dce4;
+    border-bottom: 1px solid #c9d1db;
+  }
+  &__cell {
+    min-height: 41px;
+    display: flex;
+    align-items: center;
+    padding: 4px 6px;
+    border-right: 1px solid #e1e5eb;
+    border-bottom: 1px solid #e1e5eb;
+    background: #fff;
+  }
+  &__row:nth-of-type(even) &__cell {
+    background: #fafbfc;
+  }
+  &__row.is-section &__cell {
+    background: #e9f3e5;
+    font-weight: 600;
+  }
+  &__row.is-section .ant-input {
+    font-weight: 700;
+  }
+  &__index {
+    justify-content: center;
+    color: #77808b;
+    font-variant-numeric: tabular-nums;
+  }
+  &__amount {
+    justify-content: flex-end;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  &__actions {
+    gap: 3px;
+  }
+  &__cell .ant-input-number {
+    width: 100%;
+  }
+  &__cell .ant-input-number-input {
+    text-align: right;
+  }
+  &__footer {
+    border-top: 1px solid #d6dce4;
+    justify-content: flex-end;
+    font-size: 17px;
+  }
+}
+
+.boq-generate-modal {
+  .ant-modal-content {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - 32px);
+    overflow: hidden;
+  }
+
+  .ant-modal-body {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .ant-modal-header,
+  .ant-modal-footer {
+    flex-shrink: 0;
+  }
+
+  .boq-workbook {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .boq-workbook__toolbar,
+  .boq-workbook__tabs,
+  .boq-workbook__sheet-head,
+  .boq-workbook__footer {
+    flex-shrink: 0;
+  }
+
+  .boq-workbook__scroll {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+.boq-item-picker {
+  &__toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .ant-table {
+    font-size: 12px;
+  }
+
+  .ant-table-thead > tr > th {
+    padding: 9px 10px !important;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .ant-table-tbody > tr > td {
+    padding: 6px 10px !important;
+    font-size: 12px;
+    vertical-align: middle;
+  }
+
+  .ant-table-selection-column {
+    text-align: center;
+  }
+
+  .ant-tag {
+    margin-inline-end: 0;
+    font-size: 11px;
+  }
+
+  .ant-pagination {
+    margin: 12px 0 0 !important;
+  }
+}

@@ -1,0 +1,460 @@
+.lot-milestones {
+  --lmil-primary: #176b3a;
+  --lmil-accent: #7bb73d;
+  --lmil-text: #172033;
+  --lmil-muted: #64748b;
+  --lmil-border: #e8edf0;
+
+  width: 100%;
+  min-width: 0;
+  color: var(--lmil-text);
+
+  .lmil-panel {
+    width: 100%;
+    min-width: 0;
+    background: #fff;
+    border: 1px solid var(--lmil-border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  // Toolbar
+  .lmil-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--lmil-border);
+
+    &__left {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+
+      h3 {
+        margin: 0;
+        color: var(--lmil-text);
+        font-size: 14px;
+        font-weight: 700;
+      }
+    }
+
+    &__right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .ant-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 34px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 500;
+
+      &:hover:not(:disabled) {
+        color: var(--lmil-primary);
+        border-color: var(--lmil-primary);
+      }
+    }
+  }
+
+  .lmil-search {
+    width: 265px;
+
+    .ant-input-affix-wrapper {
+      height: 34px;
+      border-radius: 7px;
+    }
+
+    .ant-input {
+      font-size: 11px;
+    }
+
+    .ant-input-prefix {
+      margin-right: 6px;
+      color: #94a3b8;
+    }
+  }
+
+  .lmil-error {
+    margin: 12px 16px;
+    border-radius: 7px;
+  }
+
+  // Main table
+  .lmil-table-container {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .lmil-table {
+    .ant-table {
+      font-size: 11px;
+    }
+
+    .ant-table-thead > tr > th {
+      padding: 11px 12px;
+      background: #f7faf8;
+      color: #475569;
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+      border-bottom: 1px solid var(--lmil-border);
+    }
+
+    .ant-table-tbody > tr > td {
+      padding: 11px 12px;
+      color: var(--lmil-text);
+      font-size: 11px;
+      vertical-align: middle;
+      border-bottom: 1px solid #f0f3f4;
+    }
+
+    .ant-table-tbody > tr:hover > td {
+      background: #f9fcfa !important;
+    }
+
+    .ant-table-tbody > tr.ant-table-expanded-row > td {
+      padding: 0 !important;
+      background: #f8faf9 !important;
+    }
+
+    .ant-table-tbody > tr.ant-table-expanded-row:hover > td {
+      background: #f8faf9 !important;
+    }
+
+    .ant-table-row-expand-icon-cell {
+      width: 46px;
+      padding-left: 13px !important;
+      padding-right: 5px !important;
+    }
+  }
+
+  // Milestone cell
+  .lmil-milestone {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+
+    &__icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 29px;
+      height: 29px;
+      flex-shrink: 0;
+      border-radius: 7px;
+      background: #edf7e9;
+      color: var(--lmil-primary);
+      font-size: 14px;
+    }
+
+    strong {
+      color: var(--lmil-text);
+      font-size: 11px;
+      font-weight: 600;
+    }
+  }
+
+  .lmil-cost {
+    color: var(--lmil-text);
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  // Expand control
+  .lmil-expand-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 23px;
+    height: 23px;
+    padding: 0;
+    border: 1px solid #dce7df;
+    border-radius: 5px;
+    background: #fff;
+    color: var(--lmil-primary);
+    font-size: 10px;
+    cursor: pointer;
+    transition:
+      background 0.2s ease,
+      border-color 0.2s ease;
+
+    &:hover,
+    &.is-expanded {
+      background: #eaf6ed;
+      border-color: #b8d8bd;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--lmil-primary);
+      outline-offset: 2px;
+    }
+  }
+
+  // Expanded activities
+  .lmil-expanded {
+    padding: 18px 22px 18px 48px;
+    background: #f8faf9;
+
+    &__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 13px;
+    }
+
+    &__heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      > div {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+
+        strong {
+          color: var(--lmil-text);
+          font-size: 12px;
+          font-weight: 700;
+        }
+
+        span {
+          color: var(--lmil-muted);
+          font-size: 10px;
+        }
+      }
+    }
+
+    &__icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      border-radius: 7px;
+      background: #e8f4e8;
+      color: var(--lmil-primary);
+      font-size: 14px;
+    }
+
+    &__count {
+      padding: 5px 9px;
+      border-radius: 6px;
+      background: #e8f4e8;
+      color: var(--lmil-primary);
+      font-size: 10px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    &__note {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      margin-top: 12px;
+      color: var(--lmil-muted);
+      font-size: 10px;
+      line-height: 1.6;
+
+      .anticon {
+        margin-top: 2px;
+        color: var(--lmil-primary);
+      }
+    }
+  }
+
+  // Activity table
+  .lmil-activity-table {
+    background: #fff;
+    border: 1px solid var(--lmil-border);
+    border-radius: 8px;
+    overflow: hidden;
+
+    .ant-table {
+      font-size: 11px;
+    }
+
+    .ant-table-thead > tr > th {
+      padding: 9px 11px;
+      background: #f1f6f2;
+      color: #475569;
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+      border-bottom: 1px solid var(--lmil-border);
+    }
+
+    .ant-table-tbody > tr > td {
+      padding: 9px 11px;
+      color: var(--lmil-text);
+      font-size: 11px;
+      background: #fff;
+      border-bottom: 1px solid #edf1ef;
+    }
+
+    .ant-table-tbody > tr:hover > td {
+      background: #f9fcfa !important;
+    }
+  }
+
+  .lmil-activity-name {
+    color: var(--lmil-text);
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  // Total row
+  .lmil-total-row {
+    > td {
+      padding: 13px 12px !important;
+      background: #eef7ed !important;
+      color: var(--lmil-primary) !important;
+      border-top: 1px solid #d6e8d8 !important;
+      font-size: 11px;
+
+      strong {
+        color: var(--lmil-primary);
+        font-weight: 700;
+      }
+    }
+  }
+
+  .lmil-total-costs {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 22px;
+    width: 100%;
+    white-space: nowrap;
+  }
+
+  // Pagination
+  .lmil-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 14px 18px;
+    border-top: 1px solid var(--lmil-border);
+
+    &__left,
+    &__actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    &__info {
+      color: var(--lmil-muted);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    &__page {
+      margin-right: 5px;
+      color: var(--lmil-muted);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    &__size {
+      width: 110px;
+
+      .ant-select-selector {
+        border-radius: 6px !important;
+        font-size: 11px;
+      }
+    }
+
+    .ant-btn {
+      height: 30px;
+      border-radius: 6px;
+      font-size: 11px;
+    }
+  }
+
+  // Responsive
+  @media (max-width: 1100px) {
+    .lmil-toolbar {
+      align-items: flex-start;
+      flex-direction: column;
+
+      &__right {
+        width: 100%;
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    .lmil-search {
+      flex: 1 1 100%;
+      width: 100%;
+    }
+
+    .lmil-expanded {
+      padding: 14px;
+    }
+
+    .lmil-pagination {
+      flex-direction: column;
+      align-items: stretch;
+
+      &__left,
+      &__actions {
+        justify-content: space-between;
+      }
+    }
+  }
+
+  @media (max-width: 480px) {
+    .lmil-toolbar {
+      padding: 13px;
+
+      &__right {
+        gap: 7px;
+
+        .ant-btn {
+          flex: 1;
+          padding-inline: 8px;
+        }
+      }
+    }
+
+    .lmil-expanded__header {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .lmil-total-costs {
+      justify-content: flex-start;
+      gap: 10px;
+      white-space: normal;
+    }
+
+    .lmil-pagination {
+      &__left,
+      &__actions {
+        flex-wrap: wrap;
+      }
+
+      &__info {
+        white-space: normal;
+      }
+    }
+  }
+}

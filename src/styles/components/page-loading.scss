@@ -1,0 +1,152 @@
+.rea-page-loading {
+  position: relative;
+  width: 100%;
+  min-height: calc(100dvh - 140px);
+  padding: 24px;
+  background: #f8faf8;
+  animation: reaPageLoadingEnter 0.25s ease-out;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+
+  &__heading {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  &__stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  &__stat {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 22px;
+    background: #fff;
+    border: 1px solid #e8eee9;
+    border-radius: 12px;
+  }
+
+  &__content {
+    min-height: 340px;
+    padding: 22px;
+    background: #fff;
+    border: 1px solid #e8eee9;
+    border-radius: 12px;
+  }
+
+  &__content-header {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-bottom: 20px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #edf1ee;
+  }
+
+  &__rows {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: 60px minmax(0, 1fr) 120px;
+    align-items: center;
+    gap: 20px;
+    min-height: 52px;
+    border-bottom: 1px solid #f0f3f1;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  &__indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 28px;
+    color: #176b3a;
+
+    h4 {
+      margin: 0 0 3px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #263c2e;
+    }
+
+    p {
+      margin: 0;
+      font-size: 11px;
+      color: #839087;
+    }
+  }
+
+  .ant-skeleton-element {
+    max-width: 100%;
+  }
+
+  .ant-skeleton-input,
+  .ant-skeleton-button {
+    border-radius: 5px !important;
+  }
+
+  @media (max-width: 991px) {
+    &__stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 575px) {
+    padding: 16px;
+
+    &__stats {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    &__stat {
+      padding: 16px;
+    }
+
+    &__content {
+      padding: 16px;
+    }
+
+    &__row {
+      grid-template-columns: 35px minmax(0, 1fr) 65px;
+      gap: 10px;
+    }
+  }
+}
+
+@keyframes reaPageLoadingEnter {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rea-page-loading {
+    animation: none;
+  }
+}

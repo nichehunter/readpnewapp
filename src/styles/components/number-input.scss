@@ -1,0 +1,153 @@
+.rea-number-input {
+  width: 100%;
+  height: 40px;
+  min-height: 40px;
+
+  display: inline-flex;
+  align-items: center;
+
+  background: #ffffff;
+  border: 1px solid #d9e2dc;
+  border-radius: 7px;
+  box-shadow: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+
+  // ----------------------------------------
+  // INPUT WRAPPER
+  // ----------------------------------------
+
+  .ant-input-number-input-wrap {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+  }
+
+  // ----------------------------------------
+  // INPUT FIELD
+  // ----------------------------------------
+
+  .ant-input-number-input {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 0 5px;
+
+    color: #263b2d;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: normal;
+    text-align: left;
+
+    background: transparent;
+    border: none;
+    outline: none;
+
+    &::placeholder {
+      color: #a3afa6;
+      opacity: 1;
+    }
+  }
+
+  // ----------------------------------------
+  // HOVER
+  // ----------------------------------------
+
+  &:hover:not(.ant-input-number-disabled):not(.ant-input-number-status-error) {
+    border-color: #8abf6c;
+  }
+
+  // ----------------------------------------
+  // FOCUS
+  // ----------------------------------------
+
+  &.ant-input-number-focused {
+    border-color: #176b3a;
+    box-shadow: 0 0 0 3px rgba(23, 107, 58, 0.08);
+  }
+
+  // ----------------------------------------
+  // VALIDATION ERROR
+  // ----------------------------------------
+
+  &.ant-input-number-status-error {
+    border-color: #e5484d;
+
+    &:hover {
+      border-color: #e5484d;
+    }
+
+    &.ant-input-number-focused {
+      border-color: #e5484d;
+      box-shadow: 0 0 0 3px rgba(229, 72, 77, 0.08);
+    }
+  }
+
+  // ----------------------------------------
+  // DISABLED
+  // ----------------------------------------
+
+  &.ant-input-number-disabled {
+    background: #f7f9f7;
+    border-color: #e3e9e4;
+    cursor: not-allowed;
+
+    .ant-input-number-input {
+      color: #88968b;
+      cursor: not-allowed;
+    }
+  }
+
+  // ----------------------------------------
+  // SMALL SIZE
+  // ----------------------------------------
+
+  &.ant-input-number-sm {
+    height: 32px;
+    min-height: 32px;
+
+    .ant-input-number-input {
+      height: 100%;
+      padding: 0 10px;
+      font-size: 12px;
+    }
+  }
+
+  // ----------------------------------------
+  // DEFAULT SIZE
+  // ----------------------------------------
+
+  &:not(.ant-input-number-lg):not(.ant-input-number-sm) {
+    height: 40px;
+    min-height: 40px;
+
+    .ant-input-number-input {
+      height: 100%;
+      padding: 0 13px;
+      font-size: 13px;
+    }
+  }
+
+  // ----------------------------------------
+  // LARGE SIZE
+  // ----------------------------------------
+
+  &.ant-input-number-lg {
+    height: 42px;
+    min-height: 42px;
+
+    .ant-input-number-input-wrap {
+      height: 100%;
+    }
+
+    .ant-input-number-input {
+      height: 100%;
+      padding: 0 13px;
+      font-size: 14px;
+    }
+  }
+}

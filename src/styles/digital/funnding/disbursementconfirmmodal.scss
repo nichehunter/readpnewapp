@@ -1,0 +1,100 @@
+.rea-disbursement-confirm-modal {
+  .ant-modal-content {
+    padding: 24px;
+    border-radius: 12px;
+  }
+
+  .ant-modal-title {
+    color: #1e3326;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .ant-modal-body {
+    padding-top: 14px;
+  }
+
+  &__description {
+    color: #718074;
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 0 0 20px;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+    > label {
+      color: #2c4033;
+      font-size: 12px;
+      font-weight: 600;
+
+      span {
+        color: #e5484d;
+        margin-left: 3px;
+      }
+    }
+
+    .ant-input,
+    .ant-picker {
+      min-height: 40px;
+      border-radius: 7px;
+      border-color: #dce5de;
+
+      &:hover {
+        border-color: #7bb73d;
+      }
+
+      &:focus,
+      &.ant-picker-focused {
+        border-color: #7bb73d;
+        box-shadow: 0 0 0 3px rgba(123, 183, 61, 0.1);
+      }
+    }
+  }
+
+  &__help {
+    color: #849087;
+    font-size: 11px;
+    line-height: 1.6;
+    margin: 0 0 5px;
+  }
+
+  .rea-form__error {
+    color: #dc3545;
+    font-size: 11px;
+    margin-top: 3px;
+  }
+
+  .ant-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 24px;
+
+    .ant-btn {
+      height: 36px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .ant-btn-primary:not(.ant-btn-dangerous) {
+      background: #7bb73d;
+      border-color: #7bb73d;
+
+      &:hover {
+        background: #6aa32f;
+        border-color: #6aa32f;
+      }
+    }
+  }
+}

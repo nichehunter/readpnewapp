@@ -1,0 +1,137 @@
+.rea-agreement-overview {
+  width: 100%;
+  min-width: 0;
+
+  &__alert {
+    margin-bottom: 16px;
+    border-radius: 8px;
+  }
+
+  &__document {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    max-width: 620px;
+    background: #f8fbf8;
+    border: 1px solid #dfe9e0;
+    border-radius: 10px;
+  }
+
+  &__document-icon {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #d9443f;
+    background: #fff1ef;
+    border-radius: 9px;
+    font-size: 23px;
+  }
+
+  &__document-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    strong {
+      color: #253c2c;
+      font-size: 13px;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
+    small {
+      color: #829187;
+      font-size: 11px;
+    }
+  }
+
+  &__preview {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 34px;
+    padding: 0 12px;
+    border: 1px solid #d2e8cd;
+    border-radius: 7px;
+    background: #eaf5e7;
+    color: #176b3a;
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: none;
+
+    &:hover {
+      color: #10562e !important;
+      border-color: #a9d6a2 !important;
+      background: #dff0d9 !important;
+    }
+  }
+
+  &__help {
+    margin: 4px 0 12px;
+    color: #85958b;
+    font-size: 12px;
+  }
+
+  &__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 260px;
+    padding: 30px;
+    text-align: center;
+    border: 1px solid #e5ebe6;
+    border-radius: 12px;
+    background: #fff;
+
+    > .anticon {
+      font-size: 38px;
+      color: #7bb73d;
+    }
+
+    h3 {
+      margin: 0;
+      color: #263a2b;
+      font-size: 17px;
+    }
+
+    p {
+      margin: 0 0 8px;
+      color: #84918a;
+      font-size: 13px;
+    }
+  }
+
+  .rea-record-detail__form-label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #314b3b;
+
+    span {
+      color: #e5484d;
+    }
+  }
+
+  .rea-record-detail__edit-form {
+    padding-top: 4px;
+  }
+
+  @media (max-width: 575px) {
+    &__document {
+      flex-wrap: wrap;
+    }
+
+    &__preview {
+      margin-left: 56px;
+    }
+  }
+}

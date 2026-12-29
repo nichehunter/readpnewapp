@@ -1,0 +1,405 @@
+$rea-green: #7bb73d;
+$rea-dark: #568e27;
+$rea-pale: #f4f9ed;
+$rea-border: #e6ebdf;
+$rea-text: #172033;
+
+.rea-lot-generation-modal {
+  .ant-modal-content {
+    padding: 0;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .ant-modal-header {
+    margin: 0;
+    padding: 22px 28px 18px;
+    border-bottom: 1px solid $rea-border;
+  }
+
+  .ant-modal-body {
+    padding: 0;
+  }
+
+  .ant-modal-footer {
+    margin: 0;
+    padding: 16px 28px;
+    border-top: 1px solid $rea-border;
+  }
+
+  .ant-modal-close {
+    top: 22px;
+    right: 22px;
+  }
+
+  // Buttons
+  .ant-btn-primary {
+    background: $rea-green;
+    border-color: $rea-green;
+    box-shadow: none;
+    font-weight: 600;
+  }
+
+  .ant-btn-primary:not(:disabled):hover {
+    background: $rea-dark;
+    border-color: $rea-dark;
+  }
+
+  .ant-btn-default:not(:disabled):hover {
+    border-color: $rea-green;
+    color: $rea-dark;
+  }
+
+  // Radio controls
+  .ant-radio-checked .ant-radio-inner {
+    background: $rea-green;
+    border-color: $rea-green;
+  }
+
+  .ant-radio-wrapper:hover .ant-radio-inner {
+    border-color: $rea-green;
+  }
+
+  // Form controls
+  .ant-select-focused .ant-select-selector,
+  .ant-input-number-focused {
+    border-color: $rea-green !important;
+    box-shadow: 0 0 0 2px rgba(123, 183, 61, 0.12) !important;
+  }
+
+  // Table
+  .ant-table-thead > tr > th {
+    background: #f7f9f5 !important;
+    color: #536071;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .ant-table-tbody > tr > td {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .ant-table-row-expand-icon:hover {
+    border-color: $rea-green;
+    color: $rea-dark;
+  }
+
+  // Heading
+  &__heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-right: 36px;
+  }
+
+  &__heading-icon {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: $rea-pale;
+    color: $rea-dark;
+    font-size: 21px;
+  }
+
+  &__heading h4.ant-typography {
+    margin: 0 0 2px;
+    color: $rea-text;
+    font-weight: 700;
+  }
+
+  &__heading .ant-typography-secondary {
+    font-size: 12px;
+  }
+
+  // Body
+  &__body {
+    padding: 24px 28px;
+    max-height: min(76vh, 790px);
+    overflow-y: auto;
+  }
+
+  &__error {
+    margin-bottom: 16px;
+  }
+
+  // Project information
+  &__project {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding: 10px 14px;
+    background: #f8fbf3;
+    border: 1px solid #e6efdc;
+    border-radius: 10px;
+  }
+
+  &__section-title {
+    margin-bottom: 16px;
+    font-size: 14px;
+    font-weight: 700;
+    color: $rea-text;
+  }
+
+  // Criteria panel
+  &__settings {
+    padding-right: 6px;
+  }
+
+  // Generation method cards
+  &__methods {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 16px;
+  }
+
+  &__method.ant-radio-wrapper {
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
+    margin: 0;
+    padding: 16px 14px;
+    border: 1px solid $rea-border;
+    border-radius: 11px;
+    transition:
+      background 0.18s,
+      border-color 0.18s;
+  }
+
+  &__method.ant-radio-wrapper-checked {
+    background: $rea-pale;
+    border-color: $rea-green;
+    box-shadow: 0 0 0 1px rgba(123, 183, 61, 0.15);
+  }
+
+  &__method .ant-radio {
+    margin-top: 3px;
+  }
+
+  &__method > span:last-child {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    flex: 1;
+  }
+
+  &__method-icon {
+    font-size: 19px;
+    color: $rea-dark;
+    line-height: 24px;
+  }
+
+  &__method-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__method-text strong {
+    font-size: 13px;
+    color: $rea-text;
+  }
+
+  &__method-text small {
+    font-size: 11px;
+    line-height: 1.5;
+    color: #6b7584;
+  }
+
+  &__settings .ant-form-item {
+    margin-bottom: 22px;
+  }
+
+  &__settings .ant-form-item-label label {
+    font-weight: 600;
+    font-size: 12px;
+  }
+
+  // Generated lots panel
+  &__results {
+    border-left: 1px solid $rea-border;
+    padding-left: 28px;
+    min-height: 480px;
+    min-width: 0;
+  }
+
+  &__results-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  &__empty {
+    display: grid;
+    place-items: center;
+    min-height: 380px;
+    border: 1px dashed $rea-border;
+    border-radius: 12px;
+    background: #fcfdfa;
+  }
+
+  // Summary statistics
+  &__stats {
+    margin-bottom: 18px;
+  }
+
+  &__stat {
+    min-width: 0;
+    padding: 14px 16px;
+    border: 1px solid $rea-border;
+    border-radius: 10px;
+    background: #fafcf8;
+  }
+
+  &__stat .ant-statistic-title {
+    font-size: 12px;
+  }
+
+  &__stat .ant-statistic-content {
+    font-size: 23px;
+    font-weight: 700;
+    color: $rea-text;
+  }
+
+  &__stat .ant-statistic-content-prefix {
+    color: $rea-dark;
+    font-size: 17px;
+  }
+
+  // Scrollable table
+  &__table {
+    width: 100%;
+    min-width: 0;
+  }
+
+  &__table .ant-table-container {
+    border: 1px solid $rea-border;
+    border-radius: 9px;
+  }
+
+  // Expanded candidate IDs
+
+  &__candidates {
+    padding: 10px 14px;
+  }
+
+  &__candidate-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 12px;
+    border: 1px solid #e6ebdf;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+
+  &__candidate-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid #edf0e9;
+    font-size: 12px;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &:hover {
+      background: #f8fbf3;
+    }
+  }
+
+  &__candidate-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    background: #f4f9ed;
+    color: #568e27;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  &__candidate-ids {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  &__candidate-ids .ant-typography {
+    font-size: 11px;
+  }
+
+  // Footer
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  &__footer-note {
+    font-size: 11px;
+  }
+
+  &__actions {
+    column-gap: 12px !important;
+    row-gap: 10px !important;
+  }
+}
+
+// Tablet
+@media (max-width: 991px) {
+  .rea-lot-generation-modal {
+    &__results {
+      border-left: 0;
+      border-top: 1px solid $rea-border;
+      padding: 22px 0 0;
+      min-height: 0;
+    }
+  }
+}
+
+// Mobile
+@media (max-width: 767px) {
+  .rea-lot-generation-modal {
+    .ant-modal-header {
+      padding: 18px;
+    }
+
+    .ant-modal-footer {
+      padding: 14px 18px;
+    }
+
+    &__body {
+      padding: 18px;
+      max-height: 72vh;
+    }
+
+    &__footer {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    &__actions {
+      justify-content: flex-end;
+    }
+
+    &__empty {
+      min-height: 230px;
+    }
+  }
+}

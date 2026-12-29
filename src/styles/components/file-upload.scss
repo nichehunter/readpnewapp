@@ -1,0 +1,116 @@
+.rea-file-upload {
+  width: 100%;
+  min-width: 0;
+
+  &__native {
+    display: none;
+  }
+
+  &__dropzone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 28px 18px;
+    border: 1.5px dashed #b8d6bb;
+    border-radius: 10px;
+    background: #f8fbf7;
+    text-align: center;
+    transition:
+      border-color 0.2s,
+      background 0.2s;
+
+    &.is-dragging {
+      border-color: #176b3a;
+      background: #edf7e9;
+    }
+    &.is-invalid {
+      border-color: #e5484d;
+      background: #fffafa;
+    }
+    strong {
+      color: #233d2b;
+      font-size: 13px;
+      font-weight: 650;
+    }
+    > span:not(.rea-file-upload__symbol) {
+      color: #819086;
+      font-size: 12px;
+    }
+    small {
+      color: #84928a;
+      font-size: 11px;
+    }
+    .ant-btn {
+      height: 35px;
+      border-radius: 7px;
+      color: #176b3a;
+      border-color: #c9dfc9;
+      font-size: 12px;
+    }
+    .ant-btn:hover {
+      color: #0e552e !important;
+      border-color: #7bb73d !important;
+    }
+  }
+
+  &__symbol {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: #e7f3e1;
+    color: #176b3a;
+    font-size: 23px;
+  }
+
+  &__selected {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 13px 14px;
+    border: 1px solid #d5e7d3;
+    border-radius: 9px;
+    background: #f8fbf7;
+  }
+
+  &__file-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 auto;
+    border-radius: 8px;
+    background: #e8f4e3;
+    color: #176b3a;
+    font-size: 20px;
+  }
+
+  &__file-details {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    gap: 4px;
+    strong {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: #24372b;
+      font-size: 12px;
+    }
+    span {
+      color: #718477;
+      font-size: 11px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    &__dropzone {
+      padding: 22px 12px;
+    }
+  }
+}

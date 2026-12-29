@@ -1,0 +1,673 @@
+/* ==========================================================
+   READP - REUSABLE DATA TABLE
+   Rural Energy Agency Digital Platform
+   ========================================================== */
+
+$dt-primary: #176b3a;
+$dt-primary-dark: #0e552e;
+$dt-primary-light: #edf7e8;
+
+$dt-text: #172b24;
+$dt-text-secondary: #65776b;
+$dt-text-muted: #84928a;
+
+$dt-border: #e5ebe6;
+$dt-border-light: #edf1ee;
+
+$dt-background: #ffffff;
+$dt-background-soft: #f7f9f7;
+$dt-hover: #f4f9f3;
+
+/* ==========================================================
+   MAIN WRAPPER
+   ========================================================== */
+
+.rea-data-table {
+  width: 100%;
+  min-width: 0;
+
+  /* ========================================================
+     OUTER CARD
+     ======================================================== */
+
+  &__card {
+    width: 100%;
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid $dt-border;
+    border-radius: 14px;
+    background: $dt-background;
+    box-shadow: 0 2px 12px rgba(15, 55, 29, 0.025);
+  }
+
+  /* ========================================================
+     PAGE HEADING
+     ======================================================== */
+
+  &__heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+
+    > div {
+      flex: 1;
+      min-width: 0;
+    }
+
+    h2 {
+      margin: 0 0 5px;
+      color: $dt-text;
+      font-size: 19px;
+      font-weight: 750;
+      line-height: 1.35;
+      letter-spacing: -0.35px;
+    }
+
+    p {
+      margin: 0;
+      color: $dt-text-muted;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+  }
+
+  /* ========================================================
+     INNER TABLE CARD
+     ======================================================== */
+
+  &__container {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid $dt-border;
+    border-radius: 10px;
+    background: $dt-background;
+  }
+
+  /* ========================================================
+     SEARCH / ACTION TOOLBAR
+     ======================================================== */
+
+  &__toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    min-height: 62px;
+    padding: 12px 15px;
+    border-bottom: 1px solid $dt-border-light;
+    background: $dt-background;
+  }
+
+  &__search {
+    width: 25%;
+    max-width: 360px;
+    min-width: 220px;
+    height: 40px;
+    border-radius: 7px;
+    font-size: 12px;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+
+    .ant-input-prefix {
+      margin-right: 8px;
+      color: #94a39a;
+      font-size: 13px;
+    }
+
+    .ant-input {
+      color: $dt-text;
+      font-size: 12px;
+    }
+
+    .ant-input::placeholder {
+      color: #a0aca4;
+    }
+
+    &:hover {
+      border-color: #78b83d;
+    }
+
+    &.ant-input-affix-wrapper-focused {
+      border-color: $dt-primary;
+      box-shadow: 0 0 0 2px rgba(23, 107, 58, 0.08);
+    }
+
+    .ant-input-clear-icon {
+      color: #a1aca4;
+
+      &:hover {
+        color: $dt-primary;
+      }
+    }
+  }
+
+  &__toolbar-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  &__add {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 35px;
+    padding: 0 15px;
+    border-radius: 7px;
+    border-color: $dt-primary;
+    background: $dt-primary;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 650;
+    white-space: nowrap;
+    box-shadow: none;
+    transition:
+      background 0.2s ease,
+      border-color 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+      border-color: $dt-primary-dark !important;
+      background: $dt-primary-dark !important;
+      color: #fff !important;
+    }
+
+    .anticon {
+      font-size: 12px;
+    }
+  }
+
+  /* ========================================================
+     TABLE
+     ======================================================== */
+
+  &__table {
+    width: 100%;
+
+    .ant-table {
+      background: $dt-background;
+      color: $dt-text;
+      font-size: 11.5px;
+    }
+
+    .ant-table-container {
+      border: 0;
+    }
+
+    .ant-table-content {
+      scrollbar-width: thin;
+      scrollbar-color: #d5ded6 transparent;
+    }
+
+    /* ------------------------------------------------------
+       TABLE HEADER
+       ------------------------------------------------------ */
+
+    .ant-table-thead > tr > th {
+      height: 36px;
+      padding: 8px 12px !important;
+      border-bottom: 1px solid #e7ede8;
+      background: $dt-background-soft !important;
+      color: $dt-text-secondary;
+      font-size: 10.5px;
+      font-weight: 750;
+      line-height: 1.3;
+      letter-spacing: 0.15px;
+      white-space: nowrap;
+
+      &::before {
+        display: none;
+      }
+    }
+
+    .ant-table-thead > tr > th:first-child {
+      padding-left: 16px !important;
+    }
+
+    .ant-table-thead > tr > th:last-child {
+      padding-right: 16px !important;
+    }
+
+    /* Sorting */
+
+    .ant-table-column-sorter {
+      margin-left: 5px;
+      color: #a1aea4;
+      font-size: 10px;
+    }
+
+    .ant-table-column-sorter-up.active,
+    .ant-table-column-sorter-down.active {
+      color: $dt-primary;
+    }
+
+    .ant-table-thead th.ant-table-column-has-sorters:hover {
+      background: #f0f5ef !important;
+    }
+
+    /* ------------------------------------------------------
+       COMPACT BODY ROWS
+       ------------------------------------------------------ */
+
+    .ant-table-tbody > tr > td {
+      height: 37px;
+      padding: 6px 12px !important;
+      border-bottom: 1px solid #f0f3f0;
+      background: $dt-background;
+      color: #34483c;
+      font-size: 11.5px;
+      font-weight: 450;
+      line-height: 1.35;
+      vertical-align: middle;
+      transition: background-color 0.15s ease;
+    }
+
+    .ant-table-tbody > tr > td:first-child {
+      padding-left: 16px !important;
+    }
+
+    .ant-table-tbody > tr > td:last-child {
+      padding-right: 16px !important;
+    }
+
+    .ant-table-tbody > tr:last-child > td {
+      border-bottom: 0;
+    }
+
+    .ant-table-tbody > tr:hover > td {
+      background: $dt-hover !important;
+    }
+
+    /* ------------------------------------------------------
+       CLICKABLE ROW
+       ------------------------------------------------------ */
+
+    .rea-data-table__clickable-row {
+      cursor: pointer;
+
+      &:hover > td {
+        background: $dt-hover !important;
+      }
+
+      &:focus-visible {
+        outline: none;
+      }
+
+      &:focus-visible > td {
+        background: $dt-primary-light !important;
+        box-shadow:
+          inset 0 2px 0 #78b83d,
+          inset 0 -2px 0 #78b83d;
+      }
+    }
+
+    /* ------------------------------------------------------
+       CELL TEXT
+       ------------------------------------------------------ */
+
+    .ant-table-cell {
+      overflow-wrap: break-word;
+    }
+
+    .ant-typography {
+      margin-bottom: 0;
+      font-size: inherit;
+    }
+
+    /* Status tags */
+
+    .ant-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 19px;
+      margin: 0;
+      padding: 0 7px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 18px;
+      white-space: nowrap;
+    }
+
+    /* Small buttons if used in other modules */
+
+    .ant-btn-sm {
+      height: 25px;
+      padding: 0 7px;
+      border-radius: 5px;
+      font-size: 11px;
+    }
+
+    /* Checkbox support for future tables */
+
+    .ant-checkbox-inner {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+    }
+
+    .ant-checkbox-checked .ant-checkbox-inner {
+      border-color: $dt-primary;
+      background: $dt-primary;
+    }
+
+    /* ------------------------------------------------------
+       EMPTY STATE
+       ------------------------------------------------------ */
+
+    .ant-table-placeholder {
+      .ant-table-cell {
+        height: auto;
+        padding: 42px 16px !important;
+        background: #fff;
+      }
+
+      .ant-empty-description {
+        color: $dt-text-muted;
+        font-size: 12px;
+      }
+    }
+
+    /* ------------------------------------------------------
+       LOADING
+       ------------------------------------------------------ */
+
+    .ant-spin-dot-item {
+      background: $dt-primary;
+    }
+  }
+
+  /* ========================================================
+     PAGINATION
+     ======================================================== */
+
+  .ant-table-pagination.ant-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    min-height: 57px;
+    margin: 0 !important;
+    padding: 12px 16px;
+    border-top: 1px solid $dt-border-light;
+    background: $dt-background;
+  }
+
+  .ant-pagination-total-text {
+    margin-right: auto;
+    color: $dt-text-muted;
+    font-size: 11px;
+    font-weight: 450;
+    white-space: nowrap;
+  }
+
+  .ant-pagination-item {
+    min-width: 27px;
+    height: 27px;
+    margin: 0;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    line-height: 25px;
+    font-size: 11px;
+    transition: all 0.2s ease;
+
+    a {
+      color: $dt-text-secondary;
+    }
+
+    &:hover {
+      border-color: #dce9d9;
+      background: #f4f9f3;
+
+      a {
+        color: $dt-primary;
+      }
+    }
+  }
+
+  .ant-pagination-item-active {
+    border-color: $dt-primary !important;
+    background: $dt-primary-light;
+
+    a {
+      color: $dt-primary !important;
+      font-weight: 700;
+    }
+
+    &:hover {
+      background: #e4f3dd;
+    }
+  }
+
+  .ant-pagination-prev,
+  .ant-pagination-next {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 27px;
+    height: 27px;
+    margin: 0;
+    border-radius: 6px;
+
+    .ant-pagination-item-link {
+      color: $dt-text-secondary;
+      font-size: 11px;
+    }
+
+    &:hover {
+      background: #f4f9f3;
+
+      .ant-pagination-item-link {
+        color: $dt-primary;
+      }
+    }
+  }
+
+  .ant-pagination-disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+
+    &:hover {
+      background: transparent;
+    }
+  }
+
+  .ant-pagination-options {
+    margin-left: 12px;
+  }
+
+  .ant-pagination-options-size-changer {
+    .ant-select-selector {
+      height: 29px !important;
+      border: 1px solid $dt-border !important;
+      border-radius: 6px !important;
+      background: #fff;
+      font-size: 11px;
+
+      .ant-select-selection-item {
+        line-height: 27px !important;
+      }
+    }
+
+    &:hover .ant-select-selector {
+      border-color: #78b83d !important;
+    }
+  }
+
+  /* ========================================================
+     RESPONSIVE - TABLET
+     ======================================================== */
+
+  @media (max-width: 992px) {
+    &__card {
+      padding: 16px;
+    }
+
+    &__heading {
+      margin-bottom: 17px;
+
+      h2 {
+        font-size: 18px;
+      }
+    }
+
+    &__search {
+      width: 280px;
+    }
+  }
+
+  /* ========================================================
+     RESPONSIVE - MOBILE
+     ======================================================== */
+
+  @media (max-width: 768px) {
+    &__card {
+      padding: 14px;
+      border-radius: 11px;
+    }
+
+    &__heading {
+      margin-bottom: 16px;
+
+      h2 {
+        font-size: 17px;
+      }
+
+      p {
+        font-size: 11px;
+      }
+    }
+
+    &__container {
+      border-radius: 8px;
+    }
+
+    &__toolbar {
+      gap: 10px;
+      min-height: 58px;
+      padding: 11px;
+    }
+
+    &__search {
+      flex: 1;
+      width: auto;
+      min-width: 0;
+    }
+
+    &__add {
+      height: 34px;
+      padding: 0 11px;
+      font-size: 11px;
+    }
+
+    &__table {
+      .ant-table-thead > tr > th {
+        padding: 7px 10px !important;
+      }
+
+      .ant-table-tbody > tr > td {
+        padding: 6px 10px !important;
+      }
+
+      .ant-table-thead > tr > th:first-child,
+      .ant-table-tbody > tr > td:first-child {
+        padding-left: 12px !important;
+      }
+    }
+
+    .ant-table-pagination.ant-pagination {
+      flex-wrap: wrap;
+      gap: 7px;
+      min-height: 54px;
+      padding: 11px 12px;
+    }
+
+    .ant-pagination-total-text {
+      width: 100%;
+      margin-right: 0;
+    }
+  }
+
+  /* ========================================================
+     RESPONSIVE - SMALL MOBILE
+     ======================================================== */
+
+  @media (max-width: 480px) {
+    &__card {
+      padding: 11px;
+      border-radius: 10px;
+    }
+
+    &__heading {
+      margin-bottom: 13px;
+
+      h2 {
+        font-size: 16px;
+      }
+
+      p {
+        font-size: 10.5px;
+      }
+    }
+
+    &__toolbar {
+      gap: 8px;
+      padding: 10px;
+    }
+
+    &__search {
+      height: 33px;
+      font-size: 11px;
+
+      .ant-input {
+        font-size: 11px;
+      }
+    }
+
+    &__add {
+      height: 33px;
+      padding: 0 9px;
+      font-size: 10.5px;
+    }
+
+    .ant-table-pagination.ant-pagination {
+      justify-content: center;
+    }
+
+    .ant-pagination-total-text {
+      text-align: center;
+    }
+
+    .ant-pagination-options {
+      margin-left: 5px;
+    }
+  }
+}
+.rea-dictionary__table-target {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+
+  .ant-tag {
+    margin-inline-end: 0;
+    flex-shrink: 0;
+    font-size: 11px;
+  }
+
+  .rea-dictionary__table-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

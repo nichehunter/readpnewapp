@@ -1,0 +1,526 @@
+.readp-project-dashboard {
+  --readp-green: #176b3a;
+  --readp-accent: #7bb73d;
+  --readp-border: #e8edf0;
+  --readp-muted: #7b8794;
+
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 4px 0 24px;
+  color: #172033;
+
+  .ant-card {
+    border: 1px solid var(--readp-border);
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(20, 40, 30, 0.025);
+  }
+
+  .ant-card-body {
+    padding: 17px;
+  }
+
+  .readp-project-dashboard-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 2px;
+  }
+
+  .readp-project-dashboard-heading-left {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    h1 {
+      font-size: 23px;
+      line-height: 1.3;
+      font-weight: 700;
+      margin: 0 0 3px;
+    }
+
+    p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--readp-muted);
+    }
+  }
+
+  .readp-project-dashboard-heading-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #eaf7ed;
+    color: var(--readp-green);
+    font-size: 23px;
+  }
+
+  .readp-project-dashboard-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    .ant-select-selector,
+    .ant-btn {
+      border-radius: 7px;
+    }
+  }
+
+  .readp-project-kpi-row {
+    display: flex;
+
+    .readp-project-kpi-col {
+      flex: 1 1 190px;
+      max-width: none;
+    }
+  }
+
+  .readp-project-summary-card {
+    height: 100%;
+
+    .ant-card-body {
+      padding: 15px 13px;
+    }
+  }
+
+  .readp-project-summary-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .readp-project-summary-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    font-size: 23px;
+  }
+
+  .readp-project-summary-value {
+    font-size: 25px;
+    font-weight: 750;
+    line-height: 1.15;
+    color: #101827;
+  }
+
+  .readp-project-summary-title {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 4px;
+    white-space: nowrap;
+  }
+
+  .readp-project-dashboard-card {
+    height: 100%;
+    min-height: 250px;
+  }
+
+  .readp-project-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+
+    h3 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: #172033;
+    }
+
+    .ant-btn-link {
+      color: var(--readp-green);
+      padding: 0;
+      font-size: 11px;
+      font-weight: 600;
+    }
+  }
+
+  .readp-project-lifecycle {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .readp-project-donut {
+    position: relative;
+    flex: 0 0 45%;
+    min-width: 0;
+  }
+
+  .readp-project-donut-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    pointer-events: none;
+
+    strong {
+      font-size: 27px;
+      line-height: 1.2;
+      color: #101827;
+    }
+
+    span {
+      font-size: 11px;
+      color: #64748b;
+    }
+  }
+
+  .readp-project-lifecycle-legend {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .readp-project-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 0;
+    border-bottom: 1px solid #f1f4f6;
+    font-size: 11px;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    strong {
+      margin-left: auto;
+    }
+  }
+
+  .readp-project-legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .readp-project-legend-name {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .readp-project-legend-percent {
+    color: var(--readp-muted);
+  }
+
+  .readp-project-budget-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .readp-project-muted {
+    font-size: 11px;
+    color: var(--readp-muted);
+  }
+
+  .readp-project-budget-amount {
+    font-size: 27px;
+    font-weight: 750;
+    margin: 5px 0 9px;
+    white-space: nowrap;
+  }
+
+  .readp-project-budget-chart {
+    flex: 1;
+    min-width: 100px;
+    height: 120px;
+  }
+
+  .readp-project-budget-progress {
+    margin-top: 15px;
+    padding-top: 12px;
+    border-top: 1px solid var(--readp-border);
+
+    .ant-progress {
+      margin-top: 5px;
+    }
+  }
+
+  .readp-project-flex-between {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+  }
+
+  .readp-project-budget-breakdown {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 15px;
+  }
+
+  .readp-project-budget-metric {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding-left: 12px;
+    border-left: 4px solid var(--metric-color);
+
+    strong {
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    span {
+      font-size: 10px;
+      color: var(--readp-muted);
+    }
+  }
+
+  .readp-project-region-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .readp-project-region-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 2px;
+    border-bottom: 1px solid #eef1f4;
+    font-size: 12px;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    span {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+
+      .anticon {
+        color: var(--readp-green);
+      }
+    }
+  }
+
+  .readp-project-progress-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 10px;
+  }
+
+  .readp-project-progress-gauge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    > span {
+      margin-top: -8px;
+      font-size: 11px;
+      color: #64748b;
+    }
+  }
+
+  .readp-project-gauge-number {
+    font-size: 25px;
+    font-weight: 750;
+    color: #101827;
+  }
+
+  .readp-project-progress-details {
+    flex: 1;
+    max-width: 180px;
+  }
+
+  .readp-project-progress-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 0;
+    border-bottom: 1px solid #f1f4f6;
+    font-size: 11px;
+
+    strong {
+      margin-left: auto;
+    }
+  }
+
+  .readp-project-progress-indicator {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+  }
+
+  .readp-project-status-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 0;
+    border-bottom: 1px solid #eef1f4;
+    font-size: 12px;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    strong {
+      margin-left: auto;
+    }
+  }
+
+  .readp-project-status-dot {
+    display: grid;
+    place-items: center;
+    width: 27px;
+    height: 27px;
+    border-radius: 7px;
+  }
+
+  .readp-project-table-name {
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .readp-project-code {
+    font-size: 11px;
+    color: #475569;
+  }
+
+  .readp-project-table-progress {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    .ant-progress {
+      flex: 1;
+      margin: 0;
+    }
+
+    span {
+      font-size: 11px;
+      min-width: 30px;
+    }
+  }
+
+  .ant-table-wrapper {
+    .ant-table-thead > tr > th {
+      padding: 10px 9px;
+      background: #f7f9fa;
+      color: #475569;
+      font-size: 11px;
+      font-weight: 650;
+    }
+
+    .ant-table-tbody > tr > td {
+      padding: 9px;
+      font-size: 11px;
+    }
+
+    .ant-table-tbody > tr:hover > td {
+      background: #f2f9f1;
+    }
+  }
+
+  .readp-project-alert-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .readp-project-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eef1f4;
+    font-size: 11px;
+    line-height: 1.5;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  .readp-project-alert-icon {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+    border-radius: 7px;
+  }
+
+  .readp-project-alert-error .readp-project-alert-icon {
+    color: #ef4444;
+    background: #fef2f2;
+  }
+
+  .readp-project-alert-warning .readp-project-alert-icon {
+    color: #f59e0b;
+    background: #fffbeb;
+  }
+
+  .readp-project-alert-info .readp-project-alert-icon {
+    color: #3b82f6;
+    background: #eff6ff;
+  }
+
+  .readp-project-alert-default .readp-project-alert-icon {
+    color: #64748b;
+    background: #f1f5f9;
+  }
+
+  @media (max-width: 1200px) {
+    .readp-project-lifecycle {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .readp-project-donut {
+      flex-basis: auto;
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .readp-project-dashboard-heading-left h1 {
+      font-size: 20px;
+    }
+
+    .readp-project-dashboard-actions {
+      width: 100%;
+
+      .ant-select {
+        flex: 1;
+        min-width: 125px;
+      }
+    }
+
+    .readp-project-budget-top {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .readp-project-budget-breakdown {
+      grid-template-columns: 1fr;
+    }
+
+    .readp-project-progress-content {
+      flex-direction: column;
+    }
+
+    .readp-project-progress-details {
+      max-width: none;
+      width: 100%;
+    }
+  }
+}

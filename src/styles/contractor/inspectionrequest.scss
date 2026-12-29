@@ -1,0 +1,319 @@
+.inspection-request {
+  --ir-primary: #6aa32f;
+  --ir-border: #e5e7eb;
+  --ir-muted: #64748b;
+  color: #1e293b;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  &__header,
+  &__header-identity,
+  &__toolbar,
+  &__filters,
+  &__records-info,
+  &__records-heading,
+  &__pagination {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  &__header,
+  &__records-info,
+  &__pagination {
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  &__header-identity {
+    min-width: 0;
+  }
+  &__header-icon,
+  &__card-icon,
+  &__quantity-icon,
+  &__empty-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #edf5e5;
+    color: var(--ir-primary);
+    width: 44px;
+    height: 44px;
+    font-size: 22px;
+  }
+  h2,
+  h3,
+  p {
+    margin: 0;
+  }
+  &__header h2 {
+    font-size: 19px;
+    font-weight: 650;
+  }
+  &__header p,
+  &__records-caption,
+  &__pagination-info {
+    font-size: 12px;
+    color: var(--ir-muted);
+  }
+  &__toolbar {
+    flex-wrap: wrap;
+  }
+  &__search-wrapper {
+    flex: 1 1 240px;
+    min-width: 0;
+  }
+  &__search {
+    width: 100%;
+  }
+  &__add-button.ant-btn-primary {
+    background: var(--ir-primary);
+  }
+  &__add-button.ant-btn-primary:not(:disabled):hover {
+    background: #588b28;
+  }
+  &__filters {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  &__filter {
+    flex: 1 1 170px;
+    min-width: 0;
+    max-width: 240px;
+  }
+  &__records-heading h3 {
+    font-size: 15px;
+    font-weight: 600;
+  }
+  &__records-count {
+    background: #edf5e5;
+    color: var(--ir-primary);
+    padding: 2px 9px;
+    border-radius: 12px;
+    font-size: 12px;
+  }
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+    gap: 14px;
+  }
+  &__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid var(--ir-border);
+    border-radius: 12px;
+    background: #fff;
+    transition:
+      border-color 0.18s,
+      box-shadow 0.18s;
+  }
+  &__card--clickable {
+    cursor: pointer;
+  }
+  &__card--clickable:hover,
+  &__card--clickable:focus-within {
+    border-color: #a7c986;
+    box-shadow: 0 4px 14px #1e293b0b;
+  }
+  &__card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  &__card-icon {
+    background: var(--ir-card-background, #edf5e5);
+    color: var(--ir-card-color, #6aa32f);
+    width: 42px;
+    height: 42px;
+  }
+  &__card-identity {
+    flex: 1;
+    min-width: 0;
+  }
+  &__card-reference {
+    font-size: 11px;
+    color: var(--ir-muted);
+  }
+  &__card-identity h3 {
+    font-size: 13px;
+    font-weight: 650;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  &__card-menu {
+    position: relative;
+    z-index: 2;
+    flex-shrink: 0;
+  }
+  &__card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+  }
+  &__card-date {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--ir-muted);
+  }
+  &__status.ant-tag {
+    margin-inline: auto 0;
+    color: var(--ir-card-color);
+    background: var(--ir-card-background);
+    border: 0;
+    font-size: 11px;
+    white-space: normal;
+  }
+  &__dates {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  &__dates > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  &__dates span {
+    font-size: 11px;
+    color: var(--ir-muted);
+  }
+  &__dates strong {
+    font-size: 12px;
+    font-weight: 550;
+  }
+  &__card-description p {
+    font-size: 12px;
+    color: var(--ir-muted);
+    line-height: 1.5;
+    min-height: 36px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+  }
+  &__card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px;
+    border-radius: 8px;
+    background: #f5f8f1;
+  }
+  &__quantity-label {
+    font-size: 11px;
+    color: var(--ir-muted);
+  }
+  &__quantity-value strong {
+    font-size: 26px;
+    font-weight: 650;
+    color: #334155;
+  }
+  &__quantity-icon {
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+  }
+  &__counts {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 11px;
+    color: var(--ir-muted);
+  }
+  &__counts b {
+    color: #334155;
+    font-weight: 600;
+  }
+  &__card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid #eef0f2;
+    font-size: 11px;
+    color: var(--ir-muted);
+  }
+  &__card-bottom > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  &__detail-link {
+    border: 0;
+    background: none;
+    padding: 3px 0;
+    color: var(--ir-primary);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  &__detail-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+  }
+  &__detail-link:focus-visible {
+    outline: 2px solid var(--ir-primary);
+    outline-offset: 3px;
+  }
+  &__skeleton-identity {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+  &__card--skeleton {
+    min-height: 290px;
+  }
+  &__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+    padding: 40px 16px;
+    border: 1px dashed var(--ir-border);
+    border-radius: 12px;
+  }
+  &__empty h3 {
+    font-size: 15px;
+  }
+  &__empty p {
+    color: var(--ir-muted);
+    font-size: 13px;
+  }
+  &__pagination {
+    padding-top: 8px;
+  }
+  &__alert {
+    white-space: pre-line;
+  }
+  @media (max-width: 600px) {
+    &__filter {
+      max-width: none;
+      flex-basis: 140px;
+    }
+    &__pagination {
+      justify-content: center;
+    }
+    &__header p {
+      max-width: 260px;
+    }
+  }
+}

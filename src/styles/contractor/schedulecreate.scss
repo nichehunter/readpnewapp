@@ -1,0 +1,459 @@
+.schedule-create-modal {
+  .ant-modal-body {
+    max-height: 72vh;
+    overflow-y: auto;
+  }
+}
+.schedule-create {
+  color: #24332a;
+  &__modal-title,
+  &__contract-bar,
+  &__contract-identity,
+  &__main-identity,
+  &__footer,
+  &__footer-info,
+  &__footer-actions,
+  &__timeline,
+  &__timeline-heading,
+  &__milestone-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  &__modal-title h2,
+  &__modal-title p,
+  h3,
+  h4,
+  p {
+    margin: 0;
+  }
+  &__modal-title h2 {
+    font-size: 19px;
+  }
+  &__modal-title p,
+  &__contract-bar span,
+  &__summary-item span,
+  &__timeline span,
+  &__main-header p,
+  &__milestone-identity span,
+  &__sidebar-header span {
+    color: #738077;
+    font-size: 12px;
+  }
+  &__modal-icon,
+  &__contract-icon,
+  &__main-icon,
+  &__summary-icon,
+  &__milestone-icon,
+  &__footer-indicator {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    background: #edf5e7;
+    color: #578c30;
+    border-radius: 10px;
+    font-size: 20px;
+  }
+  &__contract-bar,
+  &__information,
+  &__summary,
+  &__timeline,
+  &__status-alert,
+  &__orphan-items {
+    margin-bottom: 16px;
+  }
+  &__contract-bar,
+  &__timeline {
+    padding: 14px;
+    border: 1px solid #e3e9e3;
+    border-radius: 10px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  &__contract-identity {
+    flex: 1;
+  }
+  &__contract-identity strong,
+  &__contract-dates strong,
+  &__timeline strong {
+    display: block;
+  }
+  &__contract-dates {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  &__information {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  &__field {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+    label {
+      font-weight: 600;
+    }
+  }
+  &__summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+  &__summary-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid #e3e9e3;
+    padding: 12px;
+    border-radius: 10px;
+    strong {
+      display: block;
+      font-size: 21px;
+    }
+  }
+  &__workspace {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    border: 1px solid #e3e9e3;
+    border-radius: 12px;
+    overflow: hidden;
+    min-height: 420px;
+    margin-bottom: 16px;
+  }
+  &__sidebar {
+    background: #f8faf8;
+    border-right: 1px solid #e3e9e3;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  &__sidebar-header,
+  &__main-header,
+  &__main-toolbar,
+  &__sidebar-footer {
+    padding: 14px;
+  }
+  &__sidebar-header {
+    display: grid;
+    gap: 12px;
+  }
+  &__location-list {
+    max-height: 490px;
+    overflow: auto;
+    padding: 0 8px;
+    flex: 1;
+  }
+  &__location {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+    padding: 12px 10px;
+    border: 1px solid transparent;
+    background: transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-bottom: 4px;
+    color: inherit;
+    &:hover {
+      background: #edf5e7;
+    }
+    &--active {
+      background: #eaf4e2;
+      border-color: #b8d5a0;
+    }
+  }
+  &__location-content {
+    flex: 1;
+    min-width: 0;
+    strong,
+    span {
+      display: block;
+      overflow-wrap: anywhere;
+    }
+    span {
+      font-size: 11px;
+      color: #738077;
+    }
+  }
+  &__location-icon,
+  &__location-count {
+    color: #578c30;
+  }
+  &__sidebar-footer {
+    font-size: 12px;
+    color: #578c30;
+    display: flex;
+    gap: 8px;
+  }
+  &__main {
+    min-width: 0;
+  }
+  &__main-header,
+  &__main-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  &__main-toolbar > .ant-input-affix-wrapper {
+    max-width: 440px;
+  }
+  &__main-toolbar > .ant-checkbox-wrapper {
+    white-space: nowrap;
+  }
+  &__milestone-list {
+    padding: 0 14px 14px;
+    display: grid;
+    gap: 14px;
+    max-height: 490px;
+    overflow: auto;
+  }
+  &__milestone {
+    border: 1px solid #e3e9e3;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  &__milestone-header {
+    padding: 12px;
+    background: #f5f8f3;
+  }
+  &__milestone-identity {
+    flex: 1;
+  }
+  &__milestone-quantity {
+    font-weight: 700;
+  }
+  &__empty,
+  &__loading,
+  &__load-error {
+    padding: 24px;
+    text-align: center;
+  }
+  &__loading-grid {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: 20px;
+  }
+  &__footer {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    &-info span {
+      display: block;
+      font-size: 12px;
+      color: #738077;
+    }
+  }
+  &__timeline-track {
+    flex: 1;
+    min-width: 40px;
+    height: 3px;
+    background: #a7cb8a;
+  }
+  &__orphan-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    span {
+      display: block;
+    }
+  }
+  &__error-description {
+    white-space: pre-wrap;
+  }
+}
+.schedule-target-row {
+  padding: 14px;
+  border-top: 1px solid #e9eee8;
+  &__main {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  &__identity {
+    flex: 1;
+    min-width: 0;
+  }
+  &__identity span,
+  &__quantity span,
+  &__entry span {
+    display: block;
+    color: #738077;
+    font-size: 12px;
+  }
+  &__quantity {
+    min-width: 95px;
+    text-align: right;
+    strong {
+      color: #578c30;
+    }
+  }
+  &__entries {
+    display: grid;
+    gap: 8px;
+    margin: 12px 0 0 30px;
+  }
+  &__entry {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border: 1px solid #dce8d4;
+    background: #f7faf5;
+    border-radius: 8px;
+    > div {
+      flex: 1;
+    }
+  }
+  &__entries > .ant-btn {
+    justify-self: start;
+  }
+  &.schedule-create__target--selected {
+    background: #fcfefb;
+  }
+}
+.schedule-entry {
+  display: grid;
+  gap: 20px;
+  padding: 8px 0;
+  &__identity {
+    padding: 16px;
+    background: #f1f7ec;
+    border-radius: 10px;
+    h2 {
+      margin: 6px 0;
+      font-size: 20px;
+    }
+    span {
+      color: #647660;
+      font-size: 13px;
+    }
+  }
+  &__metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    > div {
+      padding: 12px;
+      border: 1px solid #e1e8df;
+      border-radius: 8px;
+    }
+    span {
+      display: block;
+      font-size: 12px;
+      color: #738077;
+    }
+    strong {
+      display: block;
+      font-size: 20px;
+      margin-top: 5px;
+    }
+    > div:last-child {
+      background: #f1f7ec;
+      color: #578c30;
+    }
+  }
+  &__field {
+    display: grid;
+    gap: 7px;
+    label {
+      font-weight: 600;
+    }
+    .ant-input-number,
+    .ant-input-number-group-wrapper,
+    .ant-picker {
+      width: 100%;
+    }
+  }
+  &__dates {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  &__hint {
+    color: #738077;
+    font-size: 12px;
+  }
+  &__error {
+    color: #d43838;
+    font-size: 12px;
+  }
+  &__balance {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px;
+    background: #f6f8f5;
+    border-radius: 8px;
+  }
+}
+@media (max-width: 800px) {
+  .schedule-create {
+    &__workspace,
+    &__information {
+      grid-template-columns: 1fr;
+    }
+    &__summary {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    &__location-list {
+      max-height: 180px;
+    }
+    &__sidebar {
+      border-right: 0;
+    }
+    &__main-toolbar {
+      flex-wrap: wrap;
+    }
+  }
+  .schedule-target-row__main {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 480px) {
+  .schedule-entry__dates,
+  .schedule-entry__metrics {
+    grid-template-columns: 1fr;
+  }
+  .schedule-target-row__quantity {
+    text-align: left;
+  }
+}
+
+.schedule-entry {
+  &__quantity-compact {
+    display: flex;
+    width: 100%;
+
+    .ant-input-number {
+      flex: 1;
+      min-width: 0;
+      border-start-end-radius: 0;
+      border-end-end-radius: 0;
+    }
+  }
+
+  &__quantity-unit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 70px;
+    padding: 0 16px;
+    background: #f8fafc;
+    border: 1px solid #d9d9d9;
+    border-left: 0;
+    border-radius: 0 8px 8px 0;
+    color: #475569;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+}

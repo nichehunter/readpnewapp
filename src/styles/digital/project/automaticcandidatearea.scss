@@ -1,0 +1,1012 @@
+$green: #7bb73d;
+$green-dark: #347b0c;
+$text: #14362a;
+$muted: #64748b;
+$line: #e4eae6;
+
+.rea-auto-modal {
+  .ant-modal-content {
+    padding: 0;
+    overflow: hidden;
+    border-radius: 17px;
+    box-shadow: 0 24px 70px rgba(21, 48, 35, 0.18);
+  }
+  .ant-modal-header {
+    margin: 0;
+    padding: 13px 24px;
+    max-height: 42dvh;
+    overflow-y: auto;
+
+    background: linear-gradient(
+      100deg,
+      rgba(8, 105, 32, 0.98),
+      rgba(13, 128, 45, 0.94)
+    );
+
+    border-bottom: none;
+  }
+  .ant-modal-body {
+    padding: 14px 24px 18px;
+    min-height: 0;
+  }
+  .ant-modal-footer {
+    margin: 0;
+    padding: 13px 24px;
+    border-top: 1px solid $line;
+  }
+  .ant-btn-primary {
+    background: linear-gradient(110deg, #61a80d, #338600);
+    border-color: #47980a;
+    font-weight: 650;
+    box-shadow: 0 3px 8px rgba(61, 132, 14, 0.13);
+  }
+  .ant-btn-primary:hover {
+    background: #347b0c !important;
+    border-color: #347b0c !important;
+  }
+  .ant-select-focused .ant-select-selector,
+  .ant-input:focus,
+  .ant-input-number-focused {
+    border-color: $green !important;
+    box-shadow: 0 0 0 2px rgba($green, 0.12) !important;
+  }
+  .ant-steps-item-process .ant-steps-item-icon {
+    background: $green-dark;
+    border-color: $green-dark;
+  }
+  .ant-steps-item-finish .ant-steps-item-icon {
+    background: $green-dark;
+    border-color: $green-dark;
+    .ant-steps-icon {
+      color: #fff;
+    }
+  }
+  &__heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-right: 22px;
+    h5.ant-typography {
+      margin: 0 0 3px;
+      font-size: 19px;
+      font-weight: 750;
+      color: $text;
+    }
+    .ant-typography {
+      font-size: 12px;
+    }
+  }
+  &__heading-icon {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    color: white;
+    background: linear-gradient(135deg, #84c722, #278000);
+    font-size: 22px;
+  }
+  &__alert {
+    margin-bottom: 12px;
+  }
+  &__body {
+    min-height: 0;
+    overflow: visible;
+  }
+  &__section-head {
+    margin-bottom: 12px;
+    h5.ant-typography {
+      margin: 0 0 4px;
+      color: $text;
+      font-weight: 700;
+    }
+    .ant-typography {
+      font-size: 12px;
+    }
+    &--inline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+  }
+  &__scope-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.91fr) minmax(0, 1.72fr);
+    align-items: stretch;
+    gap: 16px;
+  }
+  &__scope-fields,
+  &__scope-aside,
+  &__review-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    height: 500px;
+    min-height: 0;
+    padding: 18px;
+
+    background: #ffffff;
+    border: 1px solid #e5ebef;
+    border-radius: 10px;
+
+    overflow-y: auto;
+    align-self: start;
+  }
+  &__scope-fields {
+    background: linear-gradient(140deg, #f6fbf2, #f1f8ed);
+  }
+  &__scope-aside {
+    background: #fff;
+  }
+  &__panel-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 15px;
+    font-weight: 750;
+    color: $text;
+    margin-bottom: 17px;
+    .anticon {
+      font-size: 17px;
+      color: $green-dark;
+    }
+  }
+  &__geo-grid {
+    display: grid;
+    gap: 12px;
+  }
+  &__geo-field {
+    display: grid;
+    grid-template-columns: 122px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    label {
+      color: #1c2b24;
+      font-size: 12px;
+      font-weight: 650;
+    }
+  }
+  &__select {
+    width: 100%;
+  }
+  &__criteria-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 15px;
+    margin-bottom: 7px;
+    .ant-form-item {
+      margin-bottom: 11px;
+      min-width: 0;
+    }
+    .ant-form-item-label {
+      padding-bottom: 5px;
+      label {
+        font-size: 12px;
+        font-weight: 650;
+      }
+    }
+    .ant-select,
+    .ant-input-number {
+      width: 100%;
+    }
+  }
+  &__max-input {
+    width: 100%;
+  }
+  &__info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  &__info-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+    min-height: 100px;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    > .anticon {
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+    > div {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    span {
+      font-size: 12px;
+      font-weight: 650;
+      color: #334155;
+    }
+    strong {
+      display: block;
+      color: $text;
+      font-size: 25px;
+      line-height: 1.2;
+      font-weight: 750;
+      overflow-wrap: anywhere;
+    }
+    &--green {
+      background: #eff9ee;
+      border-color: #d9eed8;
+      > .anticon {
+        color: #2b9d19;
+      }
+    }
+    &--blue {
+      background: #eef6ff;
+      border-color: #dceafb;
+      > .anticon {
+        color: #1b9fd7;
+      }
+    }
+    &--gold {
+      background: #fff8e7;
+      border-color: #faedc8;
+      > .anticon {
+        color: #e2a000;
+      }
+    }
+    &--purple {
+      background: #f5f1ff;
+      border-color: #e8dff9;
+      > .anticon {
+        color: #8a44c5;
+      }
+    }
+    &--red {
+      background: #fff3f3;
+      border-color: #f9e2e2;
+      > .anticon {
+        color: #d72d36;
+      }
+    }
+  }
+  &__info-location {
+    font-size: 16px !important;
+    text-transform: capitalize;
+  }
+  &__scope-tip {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-top: 17px;
+    padding: 13px;
+    border-radius: 10px;
+    background: #eaf4ff;
+    color: #284860;
+    font-size: 12px;
+    line-height: 1.5;
+    .anticon {
+      flex-shrink: 0;
+      font-size: 16px;
+      color: #1890d3;
+      margin-top: 1px;
+    }
+  }
+  &__review-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2.15fr) minmax(310px, 0.95fr);
+    gap: 17px;
+    align-items: start;
+  }
+  &__review-main {
+    min-width: 0;
+  }
+  &__review-aside {
+    padding: 15px;
+    background: #fbfdfb;
+    .rea-auto-modal__panel-heading {
+      margin-bottom: 12px;
+    }
+    .rea-auto-modal__info-grid {
+      gap: 10px;
+    }
+    .rea-auto-modal__info-card {
+      padding: 12px;
+      min-height: 91px;
+      gap: 8px;
+      > .anticon {
+        font-size: 24px;
+      }
+      strong {
+        font-size: 24px;
+      }
+    }
+    .rea-auto-modal__scope-tip {
+      margin-top: 14px;
+    }
+  }
+  &__aside-alert {
+    margin-top: 10px;
+    font-size: 12px;
+  }
+  &__table-tools {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 10px;
+    .ant-input-affix-wrapper {
+      width: min(340px, 100%);
+    }
+  }
+  &__table {
+    .ant-table {
+      border: 1px solid $line;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .ant-table-thead > tr > th {
+      background: #f1f5f5;
+      font-size: 12px;
+      color: #30443a;
+      padding: 10px;
+    }
+    .ant-table-tbody > tr > td {
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+    .ant-table-pagination.ant-pagination {
+      margin: 11px 0 0;
+    }
+    .ant-checkbox-checked .ant-checkbox-inner {
+      background: $green-dark;
+      border-color: $green-dark;
+    }
+    .ant-pagination-item-active {
+      border-color: $green-dark;
+      a {
+        color: $green-dark;
+      }
+    }
+  }
+  &__selected-caption {
+    margin-top: -29px;
+    width: fit-content;
+    font-size: 12px;
+    color: #4b5e52;
+    pointer-events: none;
+    strong {
+      color: $green-dark;
+    }
+  }
+  &__confirm-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.5fr);
+    gap: 18px;
+    margin: 4px 0 16px;
+  }
+  &__confirm-intro {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 22px;
+    border: 1px solid #e6efe5;
+    border-radius: 13px;
+    background: linear-gradient(120deg, #f3faf1, #fff);
+    h5.ant-typography {
+      color: $text;
+      margin: 0 0 9px;
+      font-size: 17px;
+    }
+    .ant-typography {
+      font-size: 13px;
+      line-height: 1.6;
+    }
+  }
+  &__confirm-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 74px;
+    height: 74px;
+    border-radius: 15px;
+    background: #e6f6dd;
+    color: $green-dark;
+    font-size: 39px;
+  }
+  &__confirm-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    > div {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+      padding: 14px;
+      background: #f7f9fa;
+      border: 1px solid #e9edef;
+      border-radius: 11px;
+      > .anticon {
+        color: $green-dark;
+        font-size: 23px;
+      }
+      span {
+        min-width: 0;
+        color: #475569;
+        font-size: 12px;
+      }
+      strong {
+        display: block;
+        margin-top: 5px;
+        color: #162d22;
+        font-size: 15px;
+        overflow-wrap: anywhere;
+      }
+    }
+  }
+  &__confirm-note {
+    margin-bottom: 10px;
+  }
+  &__confirm-meta {
+    color: $muted;
+    font-size: 12px;
+  }
+  &__footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  &__footer-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .rea-auto-modal {
+    &__scope-layout {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    }
+    &__geo-field {
+      grid-template-columns: 95px minmax(0, 1fr);
+    }
+    &__review-layout {
+      grid-template-columns: minmax(0, 1.6fr) minmax(285px, 1fr);
+    }
+    &__info-card {
+      padding: 10px;
+      gap: 9px;
+    }
+  }
+}
+@media (max-width: 760px) {
+  .rea-auto-modal {
+    .ant-modal-header {
+      padding: 14px;
+    }
+    .ant-modal-body {
+      padding: 12px 14px;
+      max-height: calc(100dvh - 190px);
+      overflow-y: auto;
+    }
+    .ant-modal-footer {
+      padding: 12px 14px;
+    }
+    &__scope-layout,
+    &__review-layout,
+    &__confirm-layout {
+      grid-template-columns: 1fr;
+    }
+    &__geo-field {
+      grid-template-columns: 110px minmax(0, 1fr);
+    }
+    &__selected-caption {
+      margin-top: 8px;
+    }
+    &__section-head--inline,
+    &__table-tools {
+      flex-wrap: wrap;
+    }
+    &__confirm-intro {
+      padding: 14px;
+    }
+  }
+}
+@media (max-width: 450px) {
+  .rea-auto-modal {
+    &__criteria-row {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    &__geo-field {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+    &__info-card {
+      min-height: 85px;
+      > .anticon {
+        font-size: 20px;
+      }
+      strong {
+        font-size: 20px;
+      }
+    }
+    &__confirm-summary {
+      grid-template-columns: 1fr;
+    }
+    &__footer-actions {
+      gap: 5px;
+      .ant-btn {
+        font-size: 12px;
+        padding-inline: 9px;
+      }
+    }
+  }
+}
+
+// Large, fixed-height modal with a scrollable review table.
+.rea-auto-modal {
+  width: min(96vw, 1600px) !important;
+  max-width: 96vw;
+
+  .ant-modal-content {
+    height: 92dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .ant-modal-header,
+  .ant-modal-footer {
+    flex: 0 0 auto;
+  }
+
+  .ant-modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  &__stepper {
+    flex: 0 0 auto;
+  }
+  &__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  &__review,
+  &__review-layout,
+  &__review-main {
+    min-height: 0;
+    height: 100%;
+  }
+
+  &__review-layout {
+    align-items: stretch;
+  }
+  &__review-main {
+    display: flex;
+    flex-direction: column;
+  }
+  &__review-main &__table {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  &__table {
+    .ant-table {
+      border: 1px solid #e4eae6;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .ant-table-thead > tr > th {
+      background: #f1f5f5 !important;
+    }
+
+    // No selection or hover highlighting. Checkbox is the sole indicator.
+    .ant-table-tbody > tr > td,
+    .ant-table-tbody > tr:hover > td,
+    .ant-table-tbody > tr.ant-table-row-selected > td,
+    .ant-table-tbody > tr.ant-table-row-selected:hover > td,
+    .ant-table-tbody > tr > td.ant-table-cell-row-hover {
+      background: #fff !important;
+      transition: none !important;
+    }
+
+    .ant-table-body {
+      overflow-y: auto !important;
+      scrollbar-width: thin;
+      scrollbar-color: #c6d7c0 transparent;
+    }
+
+    .ant-checkbox-checked .ant-checkbox-inner {
+      background: #7bb73d !important;
+      border-color: #7bb73d !important;
+    }
+  }
+
+  &__selected-caption {
+    margin-top: 8px;
+    pointer-events: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .rea-auto-modal {
+    width: 98vw !important;
+    max-width: 98vw;
+    .ant-modal-content {
+      height: 96dvh;
+    }
+    .ant-modal-body {
+      max-height: none;
+      overflow: hidden;
+    }
+    &__review-layout {
+      grid-template-columns: 1fr;
+    }
+    &__review-main {
+      min-height: 320px;
+    }
+    &__review-aside {
+      margin-bottom: 12px;
+    }
+  }
+}
+
+// Spacious, custom three-stage progress indicator.
+.rea-auto-modal {
+  .ant-modal-header {
+    padding-bottom: 24px;
+  }
+
+  &__stepper {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 0;
+    margin: 24px 0 30px;
+    padding: 22px 28px;
+    border: 1px solid #e4ebdf;
+    border-radius: 16px;
+    background: linear-gradient(120deg, #f8fbf5 0%, #fff 55%, #f7faf5 100%);
+  }
+
+  &__step {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    flex: 1 1 0;
+    min-width: 0;
+
+    &:last-child {
+      flex: 0 1 auto;
+    }
+  }
+
+  &__step-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    border: 1px solid #e3e8e0;
+    border-radius: 14px;
+    background: #f0f2f0;
+    color: #8a9586;
+    font-size: 20px;
+    transition:
+      background 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  &__step-content {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  &__step-number {
+    color: #9aa69a;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+
+  &__step-title {
+    color: #778276;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  &__step-description {
+    color: #9ba59a;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  &__step-connector {
+    flex: 1 1 20px;
+    min-width: 18px;
+    height: 2px;
+    margin: 0 22px;
+    border-radius: 2px;
+    background: #e3e9df;
+  }
+
+  &__step.is-active {
+    .rea-auto-modal__step-icon {
+      border-color: #7bb73d;
+      background: linear-gradient(135deg, #6aa32f, #95cf4d);
+      color: #fff;
+      box-shadow: 0 5px 14px rgba(106, 163, 47, 0.22);
+    }
+    .rea-auto-modal__step-number {
+      color: #6aa32f;
+    }
+    .rea-auto-modal__step-title {
+      color: #243d1b;
+    }
+    .rea-auto-modal__step-description {
+      color: #647c59;
+    }
+  }
+
+  &__step.is-completed {
+    .rea-auto-modal__step-icon {
+      border-color: #cbe4b8;
+      background: #e7f4db;
+      color: #609b2b;
+    }
+    .rea-auto-modal__step-number {
+      color: #6aa32f;
+    }
+    .rea-auto-modal__step-title {
+      color: #3c6030;
+    }
+    .rea-auto-modal__step-connector {
+      background: #9ccf73;
+    }
+  }
+
+  @media (max-width: 900px) {
+    &__stepper {
+      margin: 20px 0 24px;
+      padding: 17px;
+    }
+    &__step {
+      gap: 9px;
+    }
+    &__step-icon {
+      width: 38px;
+      height: 38px;
+      flex-basis: 38px;
+      font-size: 16px;
+    }
+    &__step-description {
+      display: none;
+    }
+    &__step-connector {
+      margin: 0 9px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    &__stepper {
+      padding: 14px 10px;
+    }
+    &__step {
+      flex-direction: column;
+      text-align: center;
+    }
+    &__step:last-child {
+      flex: 1 1 0;
+    }
+    &__step-number,
+    &__step-description,
+    &__step-connector {
+      display: none;
+    }
+    &__step-title {
+      font-size: 11px;
+      white-space: normal;
+    }
+  }
+}
+
+// Light-gray header for Automatic Candidate Area Selection.
+// Keep the existing stepper, modal body, and footer styling unchanged.
+.ant-modal.rea-auto-modal {
+  .ant-modal-content {
+    background: #ffffff;
+  }
+
+  .ant-modal-header {
+    flex: 0 0 auto;
+    margin: 0 !important;
+    padding: 18px 24px !important;
+    border-bottom: 1px solid #dfe3e8 !important;
+    border-radius: 0 !important;
+    max-height: 42dvh;
+    overflow-y: auto;
+  }
+
+  .ant-modal-title {
+    background: transparent !important;
+    color: #111827 !important;
+  }
+
+  .ant-modal-close {
+    color: #374151 !important;
+    &:hover {
+      color: #111827 !important;
+      background: #e5e7eb !important;
+    }
+  }
+
+  .rea-auto-modal__custom-header {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-right: 32px;
+  }
+
+  .rea-auto-modal__title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    h2 {
+      margin: 0 0 5px;
+      font-size: 19px;
+      font-weight: 750;
+      color: #111827 !important;
+    }
+    p {
+      margin: 0;
+      font-size: 12px;
+      color: #6b7280 !important;
+    }
+  }
+
+  .rea-auto-modal__title-icon {
+    display: grid;
+    place-items: center;
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #e2efd8;
+    color: #347b0c;
+    font-size: 24px;
+  }
+
+  .rea-auto-modal__scenario {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+
+    padding: 15px 17px;
+
+    border: 1px solid #e0e7ed;
+    border-radius: 10px;
+    background: #fbfcfd;
+  }
+
+  .rea-auto-modal__scenario-main {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    min-width: 0;
+    flex: 1;
+  }
+
+  .rea-auto-modal__scenario-icon {
+    display: grid;
+    place-items: center;
+
+    width: 65px;
+    height: 65px;
+    flex: 0 0 65px;
+
+    background: #e8f6e5;
+    border-radius: 12px;
+
+    color: #087c24;
+    font-size: 27px;
+  }
+
+  .rea-auto-modal__scenario-title {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    min-width: 0;
+
+    > span {
+      color: #64748b;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    strong {
+      color: #172033;
+      font-size: 17px;
+      font-weight: 750;
+      overflow-wrap: anywhere;
+    }
+
+    small {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+
+      color: #475569;
+      font-size: 11px;
+      line-height: 1.4;
+    }
+  }
+
+  .rea-auto-modal__scenario-meta {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+
+    > div {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+
+      min-width: 115px;
+      padding: 0 22px;
+
+      border-left: 1px solid #dce5eb;
+
+      span {
+        color: #64748b;
+        font-size: 11px;
+      }
+
+      strong {
+        color: #172033;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+    }
+
+    .ant-tag {
+      width: fit-content;
+      margin: 0;
+      padding: 2px 12px;
+
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+  }
+}
+
+@media (max-width: 850px) {
+  .ant-modal.rea-auto-modal {
+    .rea-auto-modal__scenario {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .rea-auto-modal__scenario-meta {
+      flex-wrap: wrap;
+    }
+  }
+}

@@ -1,0 +1,652 @@
+// READP reusable form layout
+// The viewport-based height ensures the content has a real scroll boundary
+// even if a parent digital-layout wrapper has height: auto.
+$rea-form-offset: 120px;
+
+.rea-form-page {
+  width: 100%;
+  min-width: 0;
+  height: calc(100vh - #{$rea-form-offset});
+  height: calc(100dvh - #{$rea-form-offset});
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  &__card {
+    width: 100%;
+    min-width: 0;
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 22px;
+    border: 1px solid #e5ebe6;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 2px 12px rgba(15, 55, 29, 0.025);
+    overflow: hidden;
+  }
+
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+    flex: 0 0 auto;
+
+    .rea-form-page__heading {
+      min-width: 0;
+    }
+    h2 {
+      margin: 0 0 5px;
+      color: #172b24;
+      font-size: 19px;
+      font-weight: 750;
+    }
+    p {
+      margin: 0;
+      color: #84928a;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    .ant-btn {
+      height: 34px;
+      border-radius: 7px;
+      font-size: 12px;
+    }
+  }
+
+  &__content {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: 22px;
+    border: 1px solid #e5ebe6;
+    border-radius: 10px;
+    background: #fff;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    &::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 10px;
+      &:hover {
+        background: #7bb73d;
+      }
+    }
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 22px;
+    .ant-btn {
+      height: 36px;
+      padding: 0 18px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .ant-btn-primary {
+      background: #176b3a;
+      &:hover {
+        background: #0e552e !important;
+      }
+    }
+  }
+}
+
+// Standalone dictionary form: scroll within available viewport.
+.rea-dictionary-create {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: calc(100vh - #{$rea-form-offset});
+  height: calc(100dvh - #{$rea-form-offset});
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+    &:hover {
+      background: #7bb73d;
+    }
+  }
+
+  &__card {
+    width: 100%;
+    min-width: 0;
+    flex: 0 0 auto;
+  }
+}
+
+// Inside FormPage, use only one scrollbar: the FormPage content.
+.rea-form-page__content .rea-dictionary-create {
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+  flex: 0 0 auto;
+}
+
+// ==========================================
+// Shared Form Controls
+// ==========================================
+
+.rea-form {
+  // ==========================================
+  // Form Control Wrapper
+  // ==========================================
+
+  &__control {
+    width: 100%;
+    min-width: 0;
+  }
+
+  // ==========================================
+  // Shared Input, TextArea & Select
+  // ==========================================
+
+  &__input.ant-input,
+  &__textarea.ant-input,
+  &__select.ant-select {
+    width: 100%;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 400;
+
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  // ==========================================
+  // Standard Input
+  // ==========================================
+
+  &__input.ant-input:not(textarea) {
+    height: 40px;
+    padding: 8px 12px;
+    border: 1px solid #d9e2dc;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #24372b;
+
+    &::placeholder {
+      color: #a5b0a8;
+      font-size: 12px;
+      font-weight: 400;
+    }
+
+    &:hover:not(:disabled):not(.ant-input-status-error) {
+      border-color: #7bb73d;
+    }
+
+    &:focus:not(.ant-input-status-error),
+    &:focus-within:not(.ant-input-status-error) {
+      border-color: #176b3a;
+      box-shadow: 0 0 0 2px rgba(23, 107, 58, 0.08);
+      outline: none;
+    }
+
+    // Validation Error
+    &.ant-input-status-error {
+      border-color: #e5484d;
+
+      &:focus,
+      &:focus-within {
+        border-color: #e5484d;
+        box-shadow: 0 0 0 2px rgba(229, 72, 77, 0.08);
+      }
+    }
+
+    // Disabled
+    &:disabled {
+      background: #f5f7f5;
+      border-color: #e3e9e4;
+      color: #98a69c;
+      cursor: not-allowed;
+    }
+  }
+
+  // ==========================================
+  // TextArea
+  // Supports:
+  // className="rea-form__input"
+  // className="rea-form__textarea"
+  // ==========================================
+
+  &__input.ant-input:is(textarea),
+  &__textarea.ant-input:is(textarea) {
+    width: 100%;
+    height: auto;
+    min-height: 90px;
+    padding: 11px 12px;
+
+    border: 1px solid #d9e2dc;
+    border-radius: 7px;
+
+    background: #ffffff;
+    color: #24372b;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.7;
+
+    resize: vertical;
+    overflow-y: auto;
+
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      background-color 0.2s ease;
+
+    &::placeholder {
+      color: #a5b0a8;
+      font-size: 12px;
+      font-weight: 400;
+    }
+
+    // Hover
+    &:hover:not(:disabled):not(.ant-input-status-error) {
+      border-color: #7bb73d;
+    }
+
+    // Focus
+    &:focus:not(.ant-input-status-error),
+    &:focus-within:not(.ant-input-status-error) {
+      border-color: #176b3a;
+      box-shadow: 0 0 0 2px rgba(23, 107, 58, 0.08);
+      outline: none;
+    }
+
+    // Validation Error
+    &.ant-input-status-error {
+      border-color: #e5484d;
+
+      &:focus,
+      &:focus-within {
+        border-color: #e5484d;
+        box-shadow: 0 0 0 2px rgba(229, 72, 77, 0.08);
+        outline: none;
+      }
+    }
+
+    // Disabled
+    &:disabled {
+      background: #f5f7f5;
+      border-color: #e3e9e4;
+      color: #98a69c;
+      cursor: not-allowed;
+      resize: none;
+    }
+
+    // Scrollbar
+    &::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: #d1ddd3;
+      border-radius: 10px;
+
+      &:hover {
+        background: #a8c4ad;
+      }
+    }
+  }
+
+  // ==========================================
+  // Ant Design Select
+  // ==========================================
+
+  &__select.ant-select {
+    height: 40px;
+
+    // Selector
+    .ant-select-selector {
+      height: 40px !important;
+      min-height: 40px;
+      padding: 0 12px !important;
+
+      border: 1px solid #d9e2dc !important;
+      border-radius: 7px !important;
+
+      background: #ffffff;
+      box-shadow: none !important;
+
+      transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease !important;
+    }
+
+    // Selected Value
+    .ant-select-selection-item {
+      display: flex;
+      align-items: center;
+      color: #24372b;
+      font-size: 13px;
+      font-weight: 400;
+    }
+
+    // Placeholder
+    .ant-select-selection-placeholder {
+      display: flex;
+      align-items: center;
+      color: #a5b0a8;
+      font-size: 12px;
+      font-weight: 400;
+    }
+
+    // Search Input
+    .ant-select-selection-search-input {
+      height: 38px !important;
+      font-size: 13px;
+      color: #24372b;
+    }
+
+    // Arrow
+    .ant-select-arrow {
+      color: #83978a;
+      font-size: 11px;
+      transition: color 0.2s ease;
+    }
+
+    // Clear Button
+    .ant-select-clear {
+      color: #83978a;
+
+      &:hover {
+        color: #e5484d;
+      }
+    }
+
+    // ========================================
+    // Multiple Select
+    // ========================================
+
+    &.ant-select-multiple {
+      min-height: 45px;
+      height: auto;
+
+      .ant-select-selector {
+        min-height: 45px;
+        height: auto !important;
+        padding: 5px 8px !important;
+        align-items: center;
+      }
+
+      // Selected Item Tag
+      .ant-select-selection-item {
+        height: 22px !important;
+        line-height: 20px !important;
+        padding: 0 7px !important;
+        margin: 2px 4px 2px 0 !important;
+
+        background: #edf6e9;
+        border: 1px solid #d6e9cd;
+        border-radius: 4px;
+
+        color: #176b3a;
+        font-size: 11px;
+        font-weight: 500;
+      }
+
+      // Selected Item Text
+      .ant-select-selection-item-content {
+        line-height: 20px;
+        font-size: 11px;
+      }
+
+      // Remove Icon
+      .ant-select-selection-item-remove {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-left: 5px;
+        color: #6b9674;
+        font-size: 10px;
+
+        &:hover {
+          color: #e5484d;
+        }
+      }
+
+      // Search
+      .ant-select-selection-search {
+        margin-inline-start: 2px;
+      }
+
+      .ant-select-selection-search-input {
+        height: 22px !important;
+        font-size: 12px;
+      }
+
+      // Placeholder
+      .ant-select-selection-placeholder {
+        font-size: 12px;
+      }
+    }
+
+    // ========================================
+    // Hover
+    // ========================================
+
+    &:not(.ant-select-disabled):not(.ant-select-status-error):hover {
+      .ant-select-selector {
+        border-color: #7bb73d !important;
+      }
+    }
+
+    // ========================================
+    // Focus / Open
+    // ========================================
+
+    &.ant-select-focused:not(.ant-select-status-error),
+    &.ant-select-open:not(.ant-select-status-error) {
+      .ant-select-selector {
+        border-color: #176b3a !important;
+        box-shadow: 0 0 0 2px rgba(23, 107, 58, 0.08) !important;
+      }
+
+      .ant-select-arrow {
+        color: #176b3a;
+      }
+    }
+
+    // ========================================
+    // Validation Error
+    // ========================================
+
+    &.ant-select-status-error {
+      .ant-select-selector {
+        border-color: #e5484d !important;
+      }
+
+      &.ant-select-focused,
+      &.ant-select-open {
+        .ant-select-selector {
+          border-color: #e5484d !important;
+          box-shadow: 0 0 0 2px rgba(229, 72, 77, 0.08) !important;
+        }
+      }
+    }
+
+    // ========================================
+    // Disabled
+    // ========================================
+
+    &.ant-select-disabled {
+      .ant-select-selector {
+        background: #f5f7f5 !important;
+        border-color: #e3e9e4 !important;
+        cursor: not-allowed;
+      }
+
+      .ant-select-selection-item,
+      .ant-select-selection-placeholder {
+        color: #98a69c;
+      }
+
+      .ant-select-arrow {
+        color: #b8c4ba;
+      }
+    }
+  }
+
+  &__date-picker.ant-picker {
+    width: 100%;
+    min-height: 40px;
+    border-radius: 6px;
+    border-color: #d9e2dc;
+    box-shadow: none;
+
+    &:hover {
+      border-color: #7bb73d;
+    }
+
+    &.ant-picker-focused {
+      border-color: #176b3a;
+      box-shadow: 0 0 0 2px rgba(23, 107, 58, 0.08);
+    }
+
+    &.ant-picker-status-error {
+      border-color: #e5484d;
+    }
+
+    .ant-picker-input > input {
+      font-size: 13px;
+    }
+
+    .ant-picker-suffix {
+      color: #829187;
+    }
+  }
+
+  // ==========================================
+  // Validation Error Message
+  // ==========================================
+
+  &__error {
+    margin-top: 5px;
+    color: #e5484d;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+}
+
+// ==========================================
+// Select Dropdown (Ant Design Portal)
+// ==========================================
+
+// Use popupClassName="rea-form-select-dropdown"
+// or, in newer Ant Design versions:
+// classNames={{ popup: { root: "rea-form-select-dropdown" } }}
+
+.rea-form-select-dropdown {
+  padding: 5px;
+  border: 1px solid #e6ede7;
+  border-radius: 9px;
+  box-shadow: 0 8px 24px rgba(16, 53, 30, 0.1);
+
+  .ant-select-item {
+    min-height: 34px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    color: #34473a;
+    font-size: 12px;
+    transition: background-color 0.15s ease;
+  }
+
+  .ant-select-item-option-active:not(.ant-select-item-option-disabled) {
+    background: #f1f8ed;
+  }
+
+  .ant-select-item-option-selected:not(.ant-select-item-option-disabled) {
+    background: #e8f4e3;
+    color: #176b3a;
+    font-weight: 500;
+  }
+
+  .ant-select-item-option-state {
+    color: #176b3a;
+  }
+
+  .ant-select-item-empty {
+    padding: 12px;
+    color: #98a69c;
+    font-size: 12px;
+    text-align: center;
+  }
+}
+
+// ==========================================
+// Responsive
+// ==========================================
+
+@media (max-width: 768px) {
+  .rea-form-page {
+    &__card {
+      padding: 15px;
+    }
+
+    &__header {
+      flex-direction: column;
+
+      h2 {
+        font-size: 17px;
+      }
+    }
+
+    &__content {
+      padding: 15px;
+    }
+
+    &__footer {
+      flex-wrap: wrap;
+    }
+  }
+}
+
+// Mobile scroll boundary: match the shorter digital-layout header.
+@media (max-width: 768px) {
+  .rea-form-page {
+    height: calc(100vh - 90px);
+    height: calc(100dvh - 90px);
+  }
+  .rea-dictionary-create {
+    height: calc(100vh - 90px);
+    height: calc(100dvh - 90px);
+  }
+  .rea-form-page__content .rea-dictionary-create {
+    height: auto;
+  }
+}

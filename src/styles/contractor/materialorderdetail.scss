@@ -1,0 +1,928 @@
+$mod-primary: #6aa32f;
+$mod-primary-light: #f1f7e9;
+$mod-text: #1f2937;
+$mod-muted: #64748b;
+$mod-border: #e5e7eb;
+$mod-background: #f8fafc;
+$mod-success: #15803d;
+$mod-warning: #b45309;
+$mod-danger: #dc2626;
+
+.mod-modal {
+  .ant-modal-content {
+    padding: 0;
+    overflow: hidden;
+    border-radius: 12px;
+  }
+
+  .ant-modal-header {
+    padding: 16px 22px;
+    margin: 0;
+    border-bottom: 1px solid $mod-border;
+  }
+
+  .ant-modal-close {
+    top: 18px;
+    right: 18px;
+  }
+
+  .ant-modal-body {
+    padding: 0;
+  }
+
+  .ant-modal-footer {
+    padding: 12px 22px;
+    margin: 0;
+    border-top: 1px solid $mod-border;
+  }
+}
+
+// ==========================================================================================
+// Modal Title
+// ==========================================================================================
+
+.mod-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-right: 36px;
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 9px;
+    background: $mod-primary-light;
+    color: $mod-primary;
+    font-size: 20px;
+  }
+
+  &__identity {
+    min-width: 0;
+
+    h3 {
+      margin: 0 0 3px;
+      font-size: 16px;
+      font-weight: 600;
+      color: $mod-text;
+      line-height: 1.4;
+    }
+
+    > span {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      color: $mod-muted;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .ant-tag {
+    margin-inline-end: 0;
+    font-size: 11px;
+  }
+}
+
+// ==========================================================================================
+// Main Content
+// ==========================================================================================
+
+.material-order-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px 22px;
+  min-height: 480px;
+  max-height: calc(100dvh - 180px);
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  .ant-tag {
+    font-size: 11px;
+    line-height: 20px;
+    margin-inline-end: 0;
+    border-radius: 4px;
+  }
+
+  .ant-table-wrapper {
+    min-width: 0;
+  }
+
+  .ant-table {
+    font-size: 12px;
+  }
+
+  .ant-table-thead > tr > th {
+    background: $mod-background;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    padding: 10px 12px;
+    border-bottom: 1px solid $mod-border;
+  }
+
+  .ant-table-tbody > tr > td {
+    padding: 10px 12px;
+    font-size: 12px;
+    color: $mod-text;
+    border-bottom: 1px solid #f0f1f3;
+    overflow-wrap: anywhere;
+  }
+
+  .ant-table-tbody > tr:hover > td {
+    background: #fafcf7;
+  }
+
+  .ant-table-expanded-row > td {
+    background: $mod-background;
+  }
+
+  .ant-table-placeholder {
+    .ant-empty {
+      margin-block: 25px;
+    }
+  }
+
+  .ant-empty-description {
+    font-size: 12px;
+    color: $mod-muted;
+  }
+}
+
+// ==========================================================================================
+// Order Information
+// ==========================================================================================
+
+.mod-overview {
+  padding: 15px 18px;
+  background: $mod-background;
+  border: 1px solid $mod-border;
+  border-radius: 8px;
+}
+
+.mod-information {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+
+  &__item {
+    min-width: 0;
+    padding-right: 15px;
+    border-right: 1px solid $mod-border;
+
+    &:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+  }
+
+  &__label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 11px;
+    color: $mod-muted;
+  }
+
+  &__value {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+
+    > .anticon {
+      flex-shrink: 0;
+      color: $mod-primary;
+      font-size: 13px;
+      margin-top: 2px;
+    }
+
+    strong {
+      font-size: 13px;
+      font-weight: 600;
+      color: $mod-text;
+      overflow-wrap: anywhere;
+    }
+  }
+}
+
+.mod-remarks {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: #ffffff;
+  border: 1px solid $mod-border;
+  border-radius: 6px;
+
+  > span {
+    display: block;
+    margin-bottom: 5px;
+    color: $mod-muted;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  p {
+    margin: 0;
+    color: $mod-text;
+    font-size: 12px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
+
+// ==========================================================================================
+// Statistics
+// ==========================================================================================
+
+.mod-statistics {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.mod-statistic {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px;
+  background: #ffffff;
+  border: 1px solid $mod-border;
+  border-radius: 8px;
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    font-size: 17px;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+
+    > span {
+      font-size: 11px;
+      color: $mod-muted;
+      line-height: 1.4;
+    }
+
+    > strong {
+      font-size: 22px;
+      line-height: 1.2;
+      font-weight: 600;
+      color: $mod-text;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  &--primary {
+    .mod-statistic__icon {
+      background: $mod-primary-light;
+      color: $mod-primary;
+    }
+  }
+
+  &--blue {
+    .mod-statistic__icon {
+      background: #eff6ff;
+      color: #2563eb;
+    }
+  }
+
+  &--green {
+    .mod-statistic__icon {
+      background: #ecfdf3;
+      color: $mod-success;
+    }
+  }
+
+  &--orange {
+    .mod-statistic__icon {
+      background: #fff7ed;
+      color: #ea580c;
+    }
+  }
+}
+
+// ==========================================================================================
+// Tabs
+// ==========================================================================================
+
+.mod-tabs {
+  min-width: 0;
+
+  > .ant-tabs-nav {
+    margin-bottom: 16px;
+  }
+
+  .ant-tabs-tab {
+    padding: 11px 4px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .ant-tabs-content-holder,
+  .ant-tabs-content,
+  .ant-tabs-tabpane {
+    min-width: 0;
+  }
+}
+
+.mod-tab-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  > .anticon {
+    font-size: 14px;
+  }
+}
+
+.mod-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 21px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: #f1f5f9;
+  color: $mod-muted;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.ant-tabs-tab-active {
+  .mod-tab-count {
+    background: $mod-primary-light;
+    color: $mod-primary;
+  }
+}
+
+// ==========================================================================================
+// Section Headers
+// ==========================================================================================
+
+.mod-section {
+  min-width: 0;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+
+    h3 {
+      margin: 0 0 4px;
+      color: $mod-text;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    p {
+      margin: 0;
+      color: $mod-muted;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+  }
+
+  > .ant-table-wrapper {
+    border: 1px solid $mod-border;
+    border-radius: 7px;
+    overflow: hidden;
+  }
+}
+
+.mod-material {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  > span {
+    color: $mod-muted;
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  > strong {
+    font-size: 12px;
+    font-weight: 500;
+    color: $mod-text;
+    line-height: 1.5;
+  }
+}
+
+.mod-reference {
+  color: #475569;
+  font-size: 11px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.mod-quantity {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+
+  &--success {
+    color: $mod-success;
+  }
+
+  &--warning {
+    color: $mod-warning;
+  }
+
+  &--primary {
+    color: $mod-primary;
+  }
+
+  &--danger {
+    color: $mod-danger;
+  }
+}
+
+// ==========================================================================================
+// Test Information
+// ==========================================================================================
+
+.mod-test-details {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  padding: 14px;
+  border: 1px solid $mod-border;
+  border-radius: 6px;
+  background: $mod-background;
+
+  > div {
+    min-width: 0;
+
+    > span {
+      display: block;
+      margin-bottom: 5px;
+      color: $mod-muted;
+      font-size: 11px;
+    }
+
+    > strong {
+      color: $mod-text;
+      font-size: 12px;
+      font-weight: 500;
+      overflow-wrap: anywhere;
+    }
+
+    > p {
+      margin: 0;
+      color: $mod-text;
+      font-size: 12px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  &__full {
+    grid-column: 1 / -1;
+    padding-top: 10px;
+    border-top: 1px solid $mod-border;
+  }
+}
+
+// ==========================================================================================
+// Delivery Batches
+// ==========================================================================================
+
+.mod-delivery-collapse {
+  background: transparent;
+  border: none;
+
+  > .ant-collapse-item {
+    margin-bottom: 12px;
+    border: 1px solid $mod-border;
+    border-radius: 8px !important;
+    overflow: hidden;
+    background: #ffffff;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    > .ant-collapse-header {
+      align-items: center;
+      padding: 14px 16px;
+    }
+
+    > .ant-collapse-content {
+      border-top: 1px solid $mod-border;
+
+      > .ant-collapse-content-box {
+        padding: 16px;
+      }
+    }
+  }
+}
+
+.mod-batch-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    background: $mod-primary-light;
+    color: $mod-primary;
+    border-radius: 7px;
+    font-size: 18px;
+  }
+
+  &__identity {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    gap: 4px;
+
+    > span {
+      font-size: 10px;
+      color: $mod-muted;
+      overflow-wrap: anywhere;
+    }
+
+    > strong {
+      font-size: 13px;
+      font-weight: 600;
+      color: $mod-text;
+    }
+  }
+
+  &__date,
+  &__count {
+    display: flex;
+    flex-direction: column;
+    min-width: 100px;
+    gap: 4px;
+
+    > span {
+      font-size: 10px;
+      color: $mod-muted;
+    }
+
+    > strong {
+      font-size: 12px;
+      font-weight: 500;
+      color: $mod-text;
+    }
+  }
+
+  &__count {
+    min-width: 65px;
+  }
+}
+
+.mod-batch-content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.mod-batch-note {
+  margin: 0 0 10px;
+  color: $mod-muted;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.mod-subsection {
+  min-width: 0;
+
+  h4 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: $mod-text;
+
+    > .anticon {
+      color: $mod-primary;
+      font-size: 14px;
+    }
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+
+    h4 {
+      margin: 0;
+    }
+  }
+
+  > .ant-table-wrapper {
+    border: 1px solid $mod-border;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+}
+
+// ==========================================================================================
+// Site Acceptance Tests
+// ==========================================================================================
+
+.mod-sat-collapse {
+  background: #ffffff;
+  border: 1px solid $mod-border;
+  border-radius: 6px;
+
+  .ant-collapse-header {
+    align-items: center !important;
+    padding: 12px !important;
+  }
+
+  .ant-collapse-content-box {
+    padding: 12px !important;
+  }
+}
+
+.mod-sat-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+
+  &__identity {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+
+    > .anticon {
+      flex-shrink: 0;
+      font-size: 17px;
+      color: $mod-primary;
+    }
+
+    > div {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+
+      > strong {
+        font-size: 12px;
+        font-weight: 500;
+        color: $mod-text;
+        overflow-wrap: anywhere;
+      }
+
+      > span {
+        font-size: 10px;
+        color: $mod-muted;
+      }
+    }
+  }
+}
+
+.mod-sat-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  > .ant-table-wrapper {
+    border: 1px solid $mod-border;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .mod-remarks {
+    margin-top: 0;
+  }
+}
+
+.mod-sat-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 22px 16px;
+  background: $mod-background;
+  border: 1px dashed #d5dbe2;
+  border-radius: 6px;
+  color: $mod-muted;
+  font-size: 12px;
+
+  > .anticon {
+    font-size: 17px;
+  }
+}
+
+// ==========================================================================================
+// Empty and Loading States
+// ==========================================================================================
+
+.mod-empty {
+  padding: 30px 15px;
+  border: 1px dashed $mod-border;
+  border-radius: 8px;
+  background: $mod-background;
+}
+
+.mod-loading {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+
+  &__statistics {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+
+    .ant-skeleton {
+      width: 100%;
+    }
+  }
+}
+
+// ==========================================================================================
+// Footer
+// ==========================================================================================
+
+.mod-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  > span {
+    color: $mod-muted;
+    font-size: 11px;
+  }
+
+  .ant-btn {
+    min-width: 85px;
+    font-size: 12px;
+  }
+}
+
+// ==========================================================================================
+// Responsive Layout
+// ==========================================================================================
+
+@media (max-width: 1200px) {
+  .mod-statistics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .mod-information {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    &__item {
+      &:nth-child(2n) {
+        border-right: none;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .mod-modal {
+    .ant-modal-header {
+      padding: 12px 14px;
+    }
+
+    .ant-modal-footer {
+      padding: 10px 14px;
+    }
+  }
+
+  .material-order-detail {
+    padding: 12px 14px;
+    gap: 12px;
+    min-height: 320px;
+  }
+
+  .mod-title {
+    gap: 8px;
+
+    &__icon {
+      width: 34px;
+      height: 34px;
+      font-size: 16px;
+    }
+
+    &__identity {
+      h3 {
+        font-size: 14px;
+      }
+    }
+  }
+
+  .mod-statistics,
+  .mod-loading__statistics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .mod-statistic {
+    padding: 10px;
+    gap: 8px;
+
+    &__icon {
+      width: 32px;
+      height: 32px;
+      font-size: 14px;
+    }
+
+    &__content {
+      > span {
+        font-size: 10px;
+      }
+
+      > strong {
+        font-size: 18px;
+      }
+    }
+  }
+
+  .mod-test-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mod-batch-heading {
+    flex-wrap: wrap;
+    gap: 10px;
+
+    &__identity {
+      flex-basis: calc(100% - 55px);
+    }
+
+    &__date,
+    &__count {
+      min-width: 75px;
+    }
+  }
+
+  .mod-sat-heading {
+    flex-wrap: wrap;
+  }
+
+  .mod-footer {
+    justify-content: flex-end;
+
+    > span {
+      display: none;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .mod-information {
+    grid-template-columns: 1fr;
+
+    &__item {
+      border-right: none;
+      padding-right: 0;
+      padding-bottom: 10px;
+      border-bottom: 1px solid $mod-border;
+
+      &:last-child {
+        padding-bottom: 0;
+        border-bottom: none;
+      }
+    }
+  }
+
+  .mod-title {
+    flex-wrap: wrap;
+  }
+
+  .mod-section__header {
+    align-items: flex-start;
+  }
+
+  .mod-test-details {
+    grid-template-columns: 1fr;
+  }
+}

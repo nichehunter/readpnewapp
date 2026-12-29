@@ -1,0 +1,668 @@
+.rea-record-detail {
+  width: 100%;
+  min-width: 0;
+
+  // ==========================================
+  // Header: Record Summary + Actions
+  // ==========================================
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    width: 100%;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+
+    border-bottom: 1px solid #e8ede9;
+  }
+
+  // ==========================================
+  // Heading: Icon + Record Information
+  // ==========================================
+
+  &__heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    flex: 1;
+    min-width: 0;
+  }
+
+  // ==========================================
+  // Record Icon
+  // ==========================================
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 52px;
+    width: 52px;
+    height: 52px;
+
+    background: #edf6e9;
+    border: 1px solid #dcebd6;
+    border-radius: 11px;
+
+    color: #176b3a;
+    font-size: 22px;
+  }
+
+  // ==========================================
+  // Record Name and Metadata
+  // ==========================================
+
+  &__summary-info {
+    flex: 1;
+    min-width: 0;
+
+    h3 {
+      margin: 0 0 7px;
+
+      color: #203c2b;
+      font-size: 17px;
+      font-weight: 650;
+      line-height: 1.4;
+
+      overflow-wrap: anywhere;
+    }
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  &__type {
+    color: #819187;
+    font-size: 12px;
+    font-weight: 400;
+  }
+
+  &__status.ant-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0;
+    padding: 2px 9px;
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 18px;
+  }
+
+  // ==========================================
+  // Header Action Buttons
+  // ==========================================
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    flex-shrink: 0;
+
+    .ant-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+
+      height: 35px;
+      padding: 0 14px;
+
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 500;
+      box-shadow: none;
+
+      transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+    }
+
+    .ant-btn-primary {
+      background: #176b3a;
+      border-color: #176b3a;
+      color: #ffffff;
+
+      &:hover:not(:disabled) {
+        background: #12562f !important;
+        border-color: #12562f !important;
+      }
+    }
+
+    .ant-btn-default {
+      border-color: #dce5dd;
+      background: #ffffff;
+      color: #526457;
+
+      &:hover:not(:disabled) {
+        border-color: #7bb73d !important;
+        color: #176b3a !important;
+      }
+    }
+  }
+
+  // ==========================================
+  // Information Grid - 3 Columns
+  // ==========================================
+
+  &__fields {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+
+    width: 100%;
+    min-width: 0;
+  }
+
+  // ==========================================
+  // Information Field
+  // ==========================================
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+
+    &--half {
+      grid-column: span 2; // 50%
+    }
+
+    &--full {
+      grid-column: 1 / -1;
+    }
+  }
+
+  // ==========================================
+  // Information Field Card
+  // ==========================================
+
+  &__field-inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 9px;
+
+    width: 100%;
+    height: 100%;
+    min-height: 84px;
+    padding: 15px 17px;
+
+    background: #fafcf9;
+    border: 1px solid #e8eee8;
+    border-radius: 9px;
+
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease,
+      box-shadow 0.2s ease;
+
+    &:hover {
+      background: #ffffff;
+      border-color: #d6e7d5;
+      box-shadow: 0 3px 12px rgba(23, 107, 58, 0.035);
+    }
+  }
+
+  // ==========================================
+  // Field Label
+  // ==========================================
+
+  &__field-label {
+    display: block;
+    margin: 0;
+
+    color: #829187;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.1px;
+  }
+
+  // ==========================================
+  // Field Value
+  // ==========================================
+
+  &__field-value {
+    display: block;
+    min-width: 0;
+
+    color: #243a2c;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+
+    &--empty {
+      color: #a5b0a8;
+      font-weight: 400;
+      font-style: italic;
+    }
+  }
+
+  // ==========================================
+  // Record ID
+  // ==========================================
+
+  &__record-id {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    min-width: 0;
+
+    code {
+      min-width: 0;
+      color: #697e70;
+      font-family: monospace;
+      font-size: 11px;
+      font-weight: 400;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    .ant-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+
+      padding: 0;
+      border-radius: 6px;
+      color: #819187;
+
+      &:hover {
+        color: #176b3a !important;
+        background: #edf6e9 !important;
+      }
+    }
+  }
+
+  // ==========================================
+  // Edit Form Container
+  // ==========================================
+
+  &__form {
+    width: 100%;
+    min-width: 0;
+    padding-top: 4px;
+  }
+
+  &__edit-form {
+    width: 100%;
+    min-width: 0;
+  }
+
+  // ==========================================
+  // Form Labels
+  // ==========================================
+
+  &__form-label {
+    display: block;
+    margin-bottom: 8px;
+
+    color: #34483b;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+
+    span {
+      color: #e5484d;
+    }
+  }
+
+  // ==========================================
+  // Form Input Spacing
+  // ==========================================
+
+  &__edit-form {
+    .rea-form__control {
+      margin-bottom: 16px;
+    }
+
+    .rea-form__input,
+    .rea-form__select {
+      width: 100%;
+    }
+
+    .rea-form__error {
+      margin-top: 5px;
+      font-size: 11px;
+    }
+  }
+
+  // ==========================================
+  // Status Switch
+  // ==========================================
+
+  &__switch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding: 15px 18px;
+    border: 1px solid #e6ede7;
+    border-radius: 9px;
+    background: #fafcf9;
+
+    strong {
+      display: block;
+      margin-bottom: 4px;
+
+      color: #304638;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    p {
+      margin: 0;
+      color: #84928a;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .ant-switch {
+      flex-shrink: 0;
+    }
+
+    .ant-switch.ant-switch-checked {
+      background: #176b3a;
+
+      &:hover:not(.ant-switch-disabled) {
+        background: #12562f !important;
+      }
+    }
+
+    .ant-switch:not(.ant-switch-checked):hover:not(.ant-switch-disabled) {
+      background: #aebbb1;
+    }
+  }
+
+  // ==========================================
+  // Empty State
+  // ==========================================
+
+  &__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+
+    min-height: 220px;
+    padding: 24px;
+    text-align: center;
+
+    p {
+      margin: 0;
+      color: #829187;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .ant-btn {
+      height: 34px;
+      border-radius: 7px;
+      font-size: 12px;
+
+      &:hover {
+        border-color: #176b3a !important;
+        color: #176b3a !important;
+      }
+    }
+  }
+
+  // ==========================================
+  // Tablet - 2 Information Columns
+  // ==========================================
+
+  @media (max-width: 1100px) {
+    &__fields {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    &__field--half {
+      grid-column: span 1; // 50%
+    }
+
+    &__field--full {
+      grid-column: 1 / -1;
+    }
+
+    &__field-inner {
+      padding: 14px 15px;
+    }
+
+    &__header {
+      gap: 14px;
+    }
+
+    &__icon {
+      flex-basis: 46px;
+      width: 46px;
+      height: 46px;
+      font-size: 20px;
+    }
+
+    &__summary-info h3 {
+      font-size: 15px;
+    }
+  }
+
+  // ==========================================
+  // Mobile - Single Information Column
+  // ==========================================
+
+  @media (max-width: 640px) {
+    &__fields {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    &__field--half,
+    &__field--full {
+      grid-column: 1 / -1; // 100%
+    }
+
+    &__header {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 14px;
+
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+    }
+
+    &__heading {
+      width: 100%;
+      gap: 12px;
+    }
+
+    &__icon {
+      flex-basis: 44px;
+      width: 44px;
+      height: 44px;
+      border-radius: 9px;
+      font-size: 19px;
+    }
+
+    &__summary-info {
+      h3 {
+        margin-bottom: 5px;
+        font-size: 15px;
+      }
+    }
+
+    &__type {
+      font-size: 11px;
+    }
+
+    &__actions {
+      width: 100%;
+      justify-content: flex-start;
+
+      .ant-btn {
+        flex: 1;
+        min-width: 0;
+      }
+    }
+
+    &__fields {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    &__field-inner {
+      min-height: 72px;
+      padding: 12px 14px;
+      gap: 7px;
+    }
+
+    &__field-label {
+      font-size: 11px;
+    }
+
+    &__field-value {
+      font-size: 12px;
+    }
+
+    &__form {
+      padding-top: 0;
+    }
+
+    &__switch-row {
+      padding: 12px;
+      gap: 12px;
+    }
+
+    &__record-id {
+      code {
+        font-size: 10px;
+      }
+    }
+  }
+}
+
+.rea-project-overview-extra {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid #edf0ee;
+
+  &__heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
+
+    > .anticon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: 9px;
+      background: #edf7ef;
+      color: #176b3a;
+      font-size: 16px;
+    }
+
+    h4 {
+      margin: 0 0 4px;
+      font-size: 14px;
+      font-weight: 650;
+      color: #1c3325;
+    }
+
+    p {
+      margin: 0;
+      color: #87938a;
+      font-size: 12px;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 24px;
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 16px 18px;
+    border: 1px solid #edf1ed;
+    border-radius: 9px;
+    background: #fafcfb;
+    min-width: 0;
+  }
+
+  &__label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #849087;
+    font-size: 12px;
+    font-weight: 500;
+
+    .anticon {
+      color: #679879;
+      font-size: 13px;
+    }
+  }
+
+  &__value {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    color: #20382a;
+    font-size: 14px;
+    font-weight: 600;
+
+    .ant-tag {
+      margin-inline-end: 0;
+      font-weight: 600;
+    }
+  }
+
+  &__empty {
+    color: #9ca6a0;
+    font-weight: 400;
+  }
+
+  @media (max-width: 767px) {
+    &__grid {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    &__item {
+      padding: 14px;
+    }
+  }
+}

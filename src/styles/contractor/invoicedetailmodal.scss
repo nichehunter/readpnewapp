@@ -1,0 +1,156 @@
+.invoice-detail-modal {
+  .ant-modal-content {
+    border-radius: 12px;
+  }
+  .ant-modal-body {
+    max-height: 72vh;
+    overflow-y: auto;
+  }
+  .ant-modal-title {
+    font-size: 16px;
+    font-weight: 650;
+  }
+  .ant-table {
+    font-size: 12px;
+  }
+  .ant-table-thead > tr > th {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .ant-table-cell {
+    overflow-wrap: anywhere;
+  }
+  .ant-tag {
+    margin-inline-end: 0;
+    text-transform: capitalize;
+  }
+  .ant-tabs-tab {
+    font-size: 13px;
+  }
+  .ant-alert {
+    margin-bottom: 14px;
+  }
+}
+.invoice-detail {
+  color: var(--invoice-detail-text, #334155);
+  font-size: 13px;
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 0 18px;
+  }
+  h2 {
+    font-size: 21px;
+    font-weight: 650;
+    margin: 4px 0;
+    overflow-wrap: anywhere;
+  }
+  h3 {
+    font-size: 13px;
+    font-weight: 650;
+    margin: 0 0 14px;
+  }
+  &__muted,
+  &__note {
+    color: #64748b;
+    font-size: 12px;
+  }
+  &__note {
+    margin: 10px 0 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  &__summary,
+  &__stages {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  &__metric,
+  &__panel {
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    padding: 16px;
+    min-width: 0;
+    background: var(--invoice-detail-surface, #fff);
+  }
+  &__metric {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    span {
+      color: #64748b;
+      font-size: 12px;
+    }
+    strong {
+      font-size: clamp(14px, 1.7vw, 20px);
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+  }
+  &__metric--net_amount {
+    border-color: #c9dfb0;
+    background: #f4f9ee;
+    strong {
+      color: #46751f;
+    }
+  }
+  &__metric--paid_amount strong {
+    color: #15803d;
+  }
+  &__overview {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+  &__financial-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid #f1f5f9;
+    strong {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+  &__financial-row--net {
+    color: #46751f;
+    font-weight: 650;
+    border-top: 1px solid #c9dfb0;
+    margin-top: 5px;
+  }
+  .ant-descriptions-item-label {
+    min-width: 105px;
+    font-size: 12px;
+  }
+  .ant-descriptions-item-content {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+  @media (max-width: 700px) {
+    &__summary,
+    &__stages,
+    &__overview {
+      grid-template-columns: 1fr;
+    }
+    &__metric,
+    &__panel {
+      padding: 12px;
+    }
+    &__header {
+      flex-wrap: wrap;
+    }
+  }
+}

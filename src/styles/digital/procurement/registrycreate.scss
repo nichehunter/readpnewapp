@@ -1,0 +1,79 @@
+/* Bulk import stays within FormPage rather than translating outside it. */
+.rea-dictionary-create.rea-boq-bulk {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin-inline: auto;
+  position: static;
+  transform: none;
+  left: auto;
+
+  .ant-tabs,
+  .ant-tabs-content-holder,
+  .ant-tabs-content,
+  .ant-tabs-tabpane {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .rea-boq-bulk__card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .rea-boq-bulk__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .rea-boq-bulk__heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    flex: 1 1 280px;
+  }
+
+  .rea-boq-bulk__toolbar {
+    display: flex;
+    justify-content: flex-end;
+    flex: 0 1 auto;
+  }
+
+  .rea-boq-bulk__body {
+    padding: 0 20px 20px;
+    min-width: 0;
+  }
+
+  .rea-boq-bulk__table {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+
+    .ant-table-wrapper {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .ant-table-content {
+      overflow-x: auto !important;
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .rea-dictionary-create.rea-boq-bulk {
+    .rea-boq-bulk__toolbar {
+      justify-content: flex-start;
+    }
+    .rea-boq-bulk__body {
+      padding-inline: 12px;
+    }
+  }
+}

@@ -1,0 +1,87 @@
+.rea-contract-overview {
+  &__alert {
+    margin-bottom: 18px;
+  }
+  &__help {
+    display: block;
+    margin: 6px 0 0;
+    color: #7b8794;
+    font-size: 12px;
+  }
+  &__document {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid #e3ebdf;
+    border-radius: 10px;
+    background: #f9fcf7;
+  }
+  &__document-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    color: #32821f;
+    background: #e9f5e3;
+    font-size: 23px;
+  }
+  &__document-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    strong {
+      overflow-wrap: anywhere;
+      font-size: 13px;
+      color: #223226;
+    }
+    small {
+      color: #819087;
+      font-size: 11px;
+    }
+  }
+  &__preview {
+    flex-shrink: 0;
+  }
+  &__empty {
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+    color: #7b8794;
+    > .anticon {
+      font-size: 36px;
+      color: #7bb73d;
+    }
+    h3 {
+      margin: 0;
+      color: #26372a;
+    }
+    p {
+      margin: 0 0 8px;
+    }
+  }
+  .rea-record-detail__form-label > span {
+    color: #e14949;
+  }
+  .rea-form__error {
+    margin-top: 5px;
+    color: #e14949;
+    font-size: 12px;
+  }
+}
+@media (max-width: 575px) {
+  .rea-contract-overview__document {
+    flex-wrap: wrap;
+  }
+  .rea-contract-overview__preview {
+    width: 100%;
+  }
+}

@@ -1,0 +1,215 @@
+.work-progress__card--clickable {
+  cursor: pointer;
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s ease;
+  &:hover,
+  &:focus-within {
+    border-color: #7bb73d;
+    box-shadow: 0 5px 18px rgba(40, 70, 20, 0.09);
+  }
+  &:hover {
+    transform: translateY(-2px);
+  }
+  button {
+    cursor: pointer;
+  }
+}
+.work-progress-detail-modal {
+  .wpd-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-right: 28px;
+    h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 650;
+      color: #253321;
+    }
+    p {
+      margin: 3px 0 0;
+      font-size: 12px;
+      font-weight: 400;
+      color: #758071;
+    }
+  }
+  .wpd-title-icon,
+  .wpd-file-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: #edf5e5;
+    color: #6aa32f;
+    font-size: 22px;
+  }
+  .wpd-content {
+    max-height: 65vh;
+    overflow: auto;
+    padding: 4px 2px 12px;
+  }
+  .wpd-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 18px;
+    background: #f7faf4;
+    border: 1px solid #e1ead8;
+    border-radius: 10px;
+    h3 {
+      margin: 5px 0;
+      font-size: 19px;
+      color: #263523;
+    }
+    span {
+      font-size: 12px;
+      color: #687563;
+    }
+    .ant-tag {
+      margin-left: 10px;
+    }
+  }
+  .wpd-reference {
+    overflow-wrap: anywhere;
+  }
+  .wpd-quantity {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+    strong {
+      font-size: 28px;
+      color: #6aa32f;
+      line-height: 1.3;
+    }
+    small {
+      font-size: 12px;
+      font-weight: 500;
+      color: #687563;
+    }
+  }
+  .wpd-sections,
+  .wpd-evidence {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .wpd-section {
+    border: 1px solid #e5e9e2;
+    border-radius: 9px;
+    padding: 16px;
+    min-width: 0;
+    h3 {
+      font-size: 14px;
+      font-weight: 600;
+      margin: 0 0 14px;
+      color: #293627;
+    }
+  }
+  .wpd-fields {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px 14px;
+  }
+  .wpd-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    span {
+      font-size: 12px;
+      color: #758071;
+    }
+    strong {
+      font-size: 13px;
+      font-weight: 500;
+      overflow-wrap: anywhere;
+    }
+  }
+  .wpd-description {
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+    color: #465343;
+  }
+  .wpd-file {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid #e5e9e2;
+    border-radius: 9px;
+  }
+  .wpd-file-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    overflow-wrap: anywhere;
+    strong {
+      font-size: 13px;
+    }
+    span,
+    p {
+      color: #758071;
+      font-size: 12px;
+      margin: 0;
+    }
+  }
+  .ant-tabs-tab {
+    font-size: 13px;
+  }
+  .ant-table {
+    font-size: 12px;
+  }
+  @media (max-width: 650px) {
+    .wpd-fields {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .wpd-summary {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+    .wpd-quantity {
+      text-align: left;
+    }
+    .wpd-section {
+      padding: 12px;
+    }
+  }
+}
+.wpd-pdf {
+  width: 100%;
+  height: 60vh;
+  border: 0;
+}
+.wpd-image {
+  display: block;
+  max-width: 100%;
+  max-height: 65vh;
+  object-fit: contain;
+  margin: auto;
+}
+
+.work-progress-detail-modal {
+  .wpd-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    h3 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: #293627;
+    }
+  }
+}
